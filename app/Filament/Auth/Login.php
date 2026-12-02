@@ -276,11 +276,13 @@ class Login extends BaseLogin
 
     protected function completeLogin(User $user, bool $remember, string $method): LoginResponse
     {
+        // Regenerate FIRST, then login into the new session id. Login-before-regenerate
+        // (especially with destroy=true) is flaky behind Livewire + multi-pod proxies.
+        $session = request()->session();
+        $session->regenerate();
         Filament::auth()->login($user, $remember);
-
-        request()->session()->regenerate(true);
-        request()->session()->put('pluto_auth_guard', Filament::getAuthGuard());
-        request()->session()->save();
+        $session->put('pluto_auth_guard', Filament::getAuthGuard());
+        $session->save();
 
         try {
             $user->forceFill([

@@ -95,13 +95,18 @@ class RepairAdminAccessCommand extends Command
         $this->line("  mobile: {$user->mobile}");
         $this->line('  password: (the SEED_SUPER_ADMIN_PASSWORD value without quotes)');
         $this->newLine();
-        $this->comment('If login still bounces, set SESSION_DRIVER=file , ensure APP_KEY is stable, then:');
-        $this->comment('  php artisan config:clear && php artisan config:cache');
+        if (config('session.driver') === 'file') {
+            $this->warn('SESSION_DRIVER=file can break login on multi-replica Runflare pods. Prefer SESSION_DRIVER=database.');
+        }
+
+        $this->comment('If login still bounces:');
+        $this->comment('  1) Set SESSION_DRIVER=database (shared MySQL across pods)');
+        $this->comment('  2) APP_URL without trailing slash');
+        $this->comment('  3) php artisan config:clear && php artisan config:cache');
         $this->newLine();
-        $this->comment('Useful checks (copy/paste):');
-        $this->comment('  php artisan about');
-        $this->comment('  php artisan route:list --path=admin');
-        $this->comment('  tail -n 80 storage/logs/laravel.log');
+        $this->comment('Useful checks:');
+        $this->comment('  php -r \'foreach (glob("storage/framework/sessions/*") as $f) { echo basename($f)."\\n".file_get_contents($f)."\\n\\n"; }\'');
+        $this->comment('  tail -n 80 storage/logs/laravel-'.date('Y-m-d').'.log');
 
         return Hash::check($password, $user->password) ? self::SUCCESS : self::FAILURE;
     }
