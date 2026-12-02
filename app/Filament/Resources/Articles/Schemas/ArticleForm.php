@@ -18,7 +18,6 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -31,22 +30,18 @@ class ArticleForm
 {
     public static function configure(Schema $schema): Schema
     {
+        // Prevent EditRecord/CreateRecord defaultForm() from forcing columns(2),
+        // which squeezes nested selects into ~1-character-wide columns.
         return $schema
+            ->columns(1)
             ->components([
-                Grid::make([
-                    'default' => 1,
-                    'lg' => 12,
-                ])
+                Group::make()
                     ->schema([
                         Group::make()
                             ->schema([
                                 static::contentSection(),
                                 static::customBlocksSection(),
                                 static::editorNoteSection(),
-                            ])
-                            ->columnSpan([
-                                'default' => 1,
-                                'lg' => 8,
                             ])
                             ->extraAttributes(['class' => 'pluto-article-main']),
 
@@ -56,10 +51,6 @@ class ArticleForm
                                 static::publishSeoSection(),
                                 static::featuredImageSection(),
                                 static::rejectionSection(),
-                            ])
-                            ->columnSpan([
-                                'default' => 1,
-                                'lg' => 4,
                             ])
                             ->extraAttributes(['class' => 'pluto-article-aside']),
                     ])
@@ -123,7 +114,7 @@ class ArticleForm
                     ->columnSpanFull()
                     ->extraAttributes(['class' => 'pluto-article-body-editor']),
             ])
-            ->columns(1)
+            ->columns(['default' => 1, 'lg' => 1])
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--content']);
     }
 
@@ -272,7 +263,7 @@ class ArticleForm
                     ->helperText('برای جداسازی، از Enter استفاده کنید.')
                     ->dehydrated(false),
             ])
-            ->columns(1)
+            ->columns(['default' => 1, 'lg' => 1])
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--taxonomy']);
     }
 
@@ -308,7 +299,7 @@ class ArticleForm
                     ->placeholder('توضیح کوتاه برای نتایج جستجو...')
                     ->rows(3),
             ])
-            ->columns(1)
+            ->columns(['default' => 1, 'lg' => 1])
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--publish']);
     }
 
