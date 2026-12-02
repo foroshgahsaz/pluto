@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Pages\Auth;
+namespace App\Filament\Auth;
 
 use App\Models\User;
 use App\Services\Auth\LoginAuditor;
@@ -15,9 +15,10 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Contracts\Support\Htmlable;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Url;
+use Throwable;
 
 class Login extends BaseLogin
 {
@@ -130,24 +131,14 @@ class Login extends BaseLogin
         $data = $this->form->getState();
         $user = $otpService->verify((string) ($data['mobile'] ?? ''), (string) ($data['code'] ?? ''));
 
-        if (! $this->isUserAllowedToAccessPanel($user)) {
-            app(LoginAuditor::class)->record('login_failed', user: $user, method: 'otp', mobile: $user->mobile, meta: ['reason' => 'panel_denied']);
+        if (! $user->canAccessPanel(Filament::getCurrentOrDefaultPanel())) {
+            $this->auditFailure(user: $user, method: 'otp', mobile: $user->mobile, meta: ['reason' => 'panel_denied']);
             throw ValidationException::withMessages([
                 'data.code' => 'دسترسی به پنل برای این حساب مجاز نیست.',
             ]);
         }
 
-        Auth::guard(Filament::getAuthGuard())->login($user, false);
-        session()->regenerate();
-
-        $user->forceFill([
-            'last_login_at' => now(),
-            'last_login_ip' => request()->ip(),
-        ])->save();
-
-        app(LoginAuditor::class)->record('login_success', user: $user, method: 'otp');
-
-        return app(LoginResponse::class);
+        return $this->completeLogin($user, remember: false, method: 'otp');
     }
 
     public function form(\Filament\Schemas\Schema $schema): \Filament\Schemas\Schema
@@ -204,41 +195,115 @@ class Login extends BaseLogin
 
     public function authenticate(): ?LoginResponse
     {
-        $response = parent::authenticate();
+        try {
+            $this->rateLimit(5);
+        } catch (TooManyRequestsException $exception) {
+            $this->getRateLimitedNotification($exception)?->send();
 
-        if ($response) {
-            /** @var User|null $user */
-            $user = Filament::auth()->user();
-
-            if ($user) {
-                $user->forceFill([
-                    'last_login_at' => now(),
-                    'last_login_ip' => request()->ip(),
-                ])->save();
-
-                app(LoginAuditor::class)->record('login_success', user: $user, method: 'password');
-            }
+            return null;
         }
 
-        return $response;
+        $data = $this->form->getState();
+        $credentials = $this->getCredentialsFromFormData($data);
+
+        $user = $this->findUserForCredentials($credentials);
+
+        if (! $user || ! Hash::check((string) $credentials['password'], $user->password)) {
+            $this->auditFailure(
+                method: 'password',
+                mobile: $credentials['mobile'] ?? null,
+                email: $credentials['email'] ?? null,
+            );
+            event(new Failed(Filament::getAuthGuard(), $user, $credentials));
+            $this->throwFailureValidationException();
+        }
+
+        if (! $user->canAccessPanel(Filament::getCurrentOrDefaultPanel())) {
+            $this->auditFailure(
+                user: $user,
+                method: 'password',
+                mobile: $user->mobile,
+                email: $user->email,
+                meta: ['reason' => 'panel_denied'],
+            );
+            $this->throwFailureValidationException();
+        }
+
+        return $this->completeLogin(
+            $user,
+            remember: (bool) ($data['remember'] ?? false),
+            method: 'password',
+        );
     }
 
     protected function throwFailureValidationException(): never
     {
-        $data = $this->form->getState();
-        $credentials = $this->getCredentialsFromFormData($data);
-
-        app(LoginAuditor::class)->record(
-            'login_failed',
-            method: 'password',
-            mobile: $credentials['mobile'] ?? null,
-            email: $credentials['email'] ?? null,
-        );
-
-        event(new Failed(Filament::getAuthGuard(), null, $credentials));
-
         throw ValidationException::withMessages([
             'data.login' => 'اطلاعات ورود نادرست است.',
         ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $credentials
+     */
+    protected function findUserForCredentials(array $credentials): ?User
+    {
+        if (! empty($credentials['email'])) {
+            return User::query()->where('email', $credentials['email'])->first();
+        }
+
+        if (! empty($credentials['mobile'])) {
+            return User::query()->where('mobile', $credentials['mobile'])->first();
+        }
+
+        return null;
+    }
+
+    protected function completeLogin(User $user, bool $remember, string $method): LoginResponse
+    {
+        Filament::auth()->login($user, $remember);
+
+        // Regenerate + forced persist: required on some proxied hosts where the
+        // redirect response otherwise leaves before the session write lands.
+        request()->session()->regenerate(true);
+        request()->session()->put('pluto_auth_guard', Filament::getAuthGuard());
+        request()->session()->save();
+
+        try {
+            $user->forceFill([
+                'last_login_at' => now(),
+                'last_login_ip' => request()->ip(),
+            ])->save();
+
+            app(LoginAuditor::class)->record('login_success', user: $user, method: $method);
+        } catch (Throwable) {
+            // Never block a successful auth because auditing failed.
+        }
+
+        return app(LoginResponse::class);
+    }
+
+    /**
+     * @param  array<string, mixed>|null  $meta
+     */
+    protected function auditFailure(
+        ?User $user = null,
+        ?string $method = null,
+        ?string $mobile = null,
+        ?string $email = null,
+        ?array $meta = null,
+    ): void {
+        try {
+            app(LoginAuditor::class)->record(
+                'login_failed',
+                user: $user,
+                method: $method,
+                mobile: $mobile,
+                email: $email,
+                meta: $meta,
+            );
+        } catch (Throwable) {
+            // ignore
+        }
     }
 }
