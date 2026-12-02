@@ -28,6 +28,9 @@ class AdminThemeStyleTest extends TestCase
         $this->assertStringContainsString('.fi-panel-admin .fi-main', $css);
         $this->assertStringContainsString('.fi-panel-admin .fi-section', $css);
         $this->assertStringContainsString('.fi-panel-admin .fi-ta-ctn', $css);
+        $this->assertStringContainsString("font-family: 'Abar Mid FaNum'", $css);
+        $this->assertStringContainsString('/fonts/AbarMidFaNum-Regular.ttf', $css);
+        $this->assertFileExists(public_path('fonts/AbarMidFaNum-Regular.ttf'));
     }
 
     public function test_admin_panel_provider_is_registered(): void

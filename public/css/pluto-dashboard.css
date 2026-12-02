@@ -1,4 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+@font-face {
+  font-family: 'Abar Mid FaNum';
+  src: url('/fonts/AbarMidFaNum-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 /* ------------------------------------------------------------------ */
 /* Pluto admin theme — shared tokens (dashboard + all Filament pages) */
@@ -18,7 +25,7 @@
   --pluto-radius: 20px;
   --pluto-radius-sm: 14px;
   --pluto-page-gutter: 40px;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
   color: var(--pluto-ink);
 }
 
@@ -40,7 +47,7 @@
 .fi-panel-admin .fi-sidebar-group-label,
 .fi-panel-admin .fi-sidebar-item-label {
   color: #d9eafa !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 .fi-panel-admin .fi-sidebar-item-button:hover,
 .fi-panel-admin .fi-sidebar-item-button.fi-active {
@@ -61,7 +68,7 @@
   box-shadow: 0 4px 18px rgba(57, 112, 160, 0.06);
 }
 .fi-panel-admin .fi-topbar * {
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -81,14 +88,14 @@
   margin-inline: 0 !important;
   padding-inline: var(--pluto-page-gutter) !important;
   padding-block: 1.25rem 2rem !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 .fi-panel-admin .fi-page,
 .fi-panel-admin .fi-page-content {
   max-width: none !important;
   width: 100% !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 @media (max-width: 760px) {
@@ -104,14 +111,14 @@
 .fi-panel-admin .fi-header-heading {
   color: var(--pluto-ink) !important;
   font-weight: 800 !important;
-  font-size: 1.35rem !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-size: 1.475rem !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 .fi-panel-admin .fi-header-subheading,
 .fi-panel-admin .fi-breadcrumbs,
 .fi-panel-admin .fi-breadcrumbs-item-label {
   color: var(--pluto-muted) !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -153,7 +160,7 @@
 .fi-panel-admin .fi-ta-header-heading {
   color: var(--pluto-ink) !important;
   font-weight: 700 !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* Stats overview cards */
@@ -167,21 +174,21 @@
 .fi-panel-admin .fi-wi-stats-overview-stat-value {
   color: var(--pluto-ink) !important;
   font-weight: 800 !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 .fi-panel-admin .fi-wi-stats-overview-stat-label,
 .fi-panel-admin .fi-wi-stats-overview-stat-description {
   color: var(--pluto-muted) !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* Tables */
 .fi-panel-admin .fi-ta-table {
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 .fi-panel-admin .fi-ta-header-cell {
   color: #708aa8 !important;
-  font-size: 0.75rem !important;
+  font-size: 0.875rem !important;
   font-weight: 600 !important;
   background: #f7fbfe !important;
   border-bottom: 1px solid var(--pluto-line) !important;
@@ -201,7 +208,7 @@
 .fi-panel-admin .fi-input-wrp {
   border-radius: 12px !important;
   border-color: var(--pluto-line) !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
   box-shadow: none !important;
 }
 .fi-panel-admin .fi-input-wrp:focus-within {
@@ -211,13 +218,13 @@
 .fi-panel-admin .fi-fo-field-wrp-label span,
 .fi-panel-admin label {
   color: var(--pluto-ink) !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* Buttons / badges / pills */
 .fi-panel-admin .fi-btn {
   border-radius: 999px !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
   font-weight: 600 !important;
   box-shadow: none !important;
 }
@@ -235,7 +242,7 @@
 }
 .fi-panel-admin .fi-badge {
   border-radius: 999px !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
   font-weight: 600 !important;
 }
 .fi-panel-admin .fi-badge-color-primary {
@@ -267,7 +274,7 @@
 }
 .fi-panel-admin .fi-tabs-item {
   border-radius: 999px !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
   border: 1px solid transparent !important;
 }
 .fi-panel-admin .fi-tabs-item.fi-active {
@@ -283,17 +290,17 @@
   border: 1px dashed #d5e7f7 !important;
   border-radius: var(--pluto-radius-sm) !important;
   color: #91a6bd !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 .fi-panel-admin .fi-pagination,
 .fi-panel-admin .fi-pagination-item {
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* Notifications / simple pages (login already Filament) */
 .fi-panel-admin .fi-simple-page,
 .fi-panel-admin .fi-simple-main {
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* Custom Filament page shells that aren't .pluto-dash */
@@ -301,26 +308,26 @@
 .fi-panel-admin .fi-resource-edit-record-page,
 .fi-panel-admin .fi-resource-create-record-page,
 .fi-panel-admin .fi-resource-list-records-page {
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* Inline callouts used by custom pages (backups, reports, errors) */
 .fi-panel-admin .fi-page-content .rounded-xl {
   border-radius: var(--pluto-radius-sm) !important;
   box-shadow: var(--pluto-shadow);
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 .fi-panel-admin .fi-page-content .text-sm.text-gray-600,
 .fi-panel-admin .fi-page-content p.text-sm {
   color: var(--pluto-muted) !important;
-  font-family: Vazirmatn, Tahoma, sans-serif !important;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif !important;
 }
 
 /* ------------------------------------------------------------------ */
 /* Dashboard-only composition (.pluto-dash)                            */
 /* ------------------------------------------------------------------ */
 .pluto-dash {
-  font-family: Vazirmatn, Tahoma, sans-serif;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif;
   color: var(--pluto-ink);
   margin: 0;
   padding: 0 0 1.5rem;
@@ -349,10 +356,10 @@
   font-size: 180px;
   color: #67c6e41b;
 }
-.pluto-dash .welcome h1 { font-size: 22px; margin: 0 0 5px; font-weight: 800; }
-.pluto-dash .welcome p { margin: 0; color: var(--pluto-muted); font-size: 12px; }
+.pluto-dash .welcome h1 { font-size: 24px; margin: 0 0 5px; font-weight: 800; }
+.pluto-dash .welcome p { margin: 0; color: var(--pluto-muted); font-size: 14px; }
 .pluto-dash .welcome-date {
-  font-size: 11px;
+  font-size: 13px;
   color: #5d88ac;
   background: #ffffffa6;
   padding: 9px 13px;
@@ -375,8 +382,8 @@
   margin-bottom: 13px;
   gap: 10px;
 }
-.pluto-dash .queue-head h3 { margin: 0; font-size: 14px; }
-.pluto-dash .queue-head p { margin: 4px 0 0; font-size: 10px; color: var(--pluto-muted); }
+.pluto-dash .queue-head h3 { margin: 0; font-size: 16px; }
+.pluto-dash .queue-head p { margin: 4px 0 0; font-size: 12px; color: var(--pluto-muted); }
 .pluto-dash .queue-actions { display: flex; gap: 7px; align-items: center; }
 .pluto-dash .queue-filter {
   border: 1px solid var(--pluto-line);
@@ -384,7 +391,7 @@
   color: var(--pluto-muted);
   border-radius: 20px;
   padding: 7px 11px;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 .pluto-dash .queue-days { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
@@ -398,10 +405,10 @@
   background: linear-gradient(110deg, #fff6dc, #fbfcfd);
   margin-bottom: 9px;
 }
-.pluto-dash .queue-day-title strong { font-size: 12px; }
-.pluto-dash .queue-day-title small { display: block; color: #c18d34; font-size: 9px; margin-top: 3px; }
+.pluto-dash .queue-day-title strong { font-size: 14px; }
+.pluto-dash .queue-day-title small { display: block; color: #c18d34; font-size: 11px; margin-top: 3px; }
 .pluto-dash .queue-count {
-  font-size: 10px;
+  font-size: 12px;
   color: #b88732;
   background: #fff;
   border: 1px solid #f0d18d;
@@ -431,7 +438,7 @@
   background: #fff;
 }
 .pluto-dash .queue-num {
-  font-size: 10px;
+  font-size: 12px;
   color: #8ca1b8;
   text-align: center;
   border-left: 1px solid #e2edf6;
@@ -446,12 +453,12 @@
   color: #17365d;
   display: grid;
   place-items: center;
-  font-size: 19px;
+  font-size: 21px;
 }
 .pluto-dash .queue-copy { min-width: 0; }
 .pluto-dash .queue-copy strong {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -459,7 +466,7 @@
 }
 .pluto-dash .queue-copy small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #849ab4;
   white-space: nowrap;
   overflow: hidden;
@@ -467,7 +474,7 @@
 }
 .pluto-dash .queue-meta { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin-top: 7px; }
 .pluto-dash .qtag {
-  font-size: 9px;
+  font-size: 11px;
   border-radius: 20px;
   padding: 3px 8px;
   border: 1px solid #c9e7f0;
@@ -480,7 +487,7 @@
 .pluto-dash .qtag.review { background: #fff5e3; border-color: #e8c887; color: #b9872f; }
 .pluto-dash .qtag.urgent { background: #fff0f1; border-color: #f1aab2; color: #d64b5b; }
 .pluto-dash .qtag.scheduled { background: #edf3ff; border-color: #b5caff; color: #4278d5; }
-.pluto-dash .queue-chevron { color: #9bb0c5; font-size: 16px; }
+.pluto-dash .queue-chevron { color: #9bb0c5; font-size: 18px; }
 
 .pluto-dash .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 16px; }
 .pluto-dash .stat {
@@ -504,7 +511,7 @@
   bottom: -65px;
 }
 .pluto-dash .stat-top { display: flex; justify-content: space-between; align-items: center; }
-.pluto-dash .stat-label { font-size: 11px; color: #708aa8; }
+.pluto-dash .stat-label { font-size: 13px; color: #708aa8; }
 .pluto-dash .stat-icon {
   width: 39px;
   height: 39px;
@@ -513,10 +520,10 @@
   place-items: center;
   background: var(--wash);
   color: var(--accent);
-  font-size: 20px;
+  font-size: 22px;
 }
-.pluto-dash .stat strong { display: block; font-size: 24px; margin: 8px 0 0; color: var(--pluto-ink); }
-.pluto-dash .stat small { font-size: 10px; color: #10a77d; }
+.pluto-dash .stat strong { display: block; font-size: 26px; margin: 8px 0 0; color: var(--pluto-ink); }
+.pluto-dash .stat small { font-size: 12px; color: #10a77d; }
 .pluto-dash .stat small em { font-style: normal; color: var(--pluto-muted); margin-right: 4px; }
 
 .pluto-dash .grid-main { display: grid; grid-template-columns: 1.35fr 1fr .9fr; gap: 14px; margin-bottom: 15px; }
@@ -529,21 +536,21 @@
   min-width: 0;
 }
 .pluto-dash .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.pluto-dash .panel-head h3 { font-size: 13px; margin: 0; }
+.pluto-dash .panel-head h3 { font-size: 15px; margin: 0; }
 .pluto-dash .panel-head a,
-.pluto-dash .link { font-size: 10px; color: var(--pluto-blue); text-decoration: none; }
+.pluto-dash .link { font-size: 12px; color: var(--pluto-blue); text-decoration: none; }
 .pluto-dash .select-small {
   border: 1px solid var(--pluto-line);
   background: #fff;
   border-radius: 9px;
   padding: 6px 9px;
   color: var(--pluto-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 .pluto-dash .chart-wrap { height: 190px; position: relative; }
 .pluto-dash .chart-wrap svg { width: 100%; height: 100%; overflow: visible; }
 .pluto-dash .gridline { stroke: #e2edf7; stroke-width: 1; }
-.pluto-dash .chart-label { fill: #91a6bd; font-size: 10px; font-family: Vazirmatn, Tahoma, sans-serif; }
+.pluto-dash .chart-label { fill: #91a6bd; font-size: 12px; font-family: 'Abar Mid FaNum', Tahoma, sans-serif; }
 .pluto-dash .chart-line {
   fill: none;
   stroke: #17a9c9;
@@ -568,12 +575,12 @@
   color: #68bce3;
   filter: drop-shadow(0 8px 8px #4c9ec533);
 }
-.pluto-dash .map-note { position: absolute; bottom: 10px; right: 12px; font-size: 10px; color: #6b89a8; }
+.pluto-dash .map-note { position: absolute; bottom: 10px; right: 12px; font-size: 12px; color: #6b89a8; }
 .pluto-dash .legend {
   display: flex;
   gap: 13px;
   justify-content: center;
-  font-size: 10px;
+  font-size: 12px;
   color: #7890ad;
   margin-top: 6px;
   flex-wrap: wrap;
@@ -608,8 +615,8 @@
   border-radius: 50%;
   background: #f8fcff;
 }
-.pluto-dash .donut strong { z-index: 1; font-size: 26px; }
-.pluto-dash .legend-list { font-size: 10px; line-height: 2.6; color: #7189a4; }
+.pluto-dash .donut strong { z-index: 1; font-size: 28px; }
+.pluto-dash .legend-list { font-size: 12px; line-height: 2.6; color: #7189a4; }
 .pluto-dash .legend-list i {
   display: inline-block;
   width: 8px;
@@ -625,7 +632,7 @@
   gap: 10px;
   padding: 10px 0;
   border-bottom: 1px solid #eaf1f7;
-  font-size: 10px;
+  font-size: 12px;
 }
 .pluto-dash .activity:last-child { border: 0; }
 .pluto-dash .activity .bubble {
@@ -636,7 +643,7 @@
   color: #168de0;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 16px;
   flex-shrink: 0;
 }
 .pluto-dash .activity time { margin-right: auto; color: #91a6bd; white-space: nowrap; }
@@ -659,14 +666,14 @@
   background: linear-gradient(135deg, #8ac9e9, #d5effb 50%, #e9c77f);
   display: grid;
   place-items: center;
-  font-size: 27px;
+  font-size: 29px;
   color: #fff;
 }
-.pluto-dash .news-card h4 { margin: 0 0 5px; font-size: 11px; }
+.pluto-dash .news-card h4 { margin: 0 0 5px; font-size: 13px; }
 .pluto-dash .news-card p {
   margin: 0;
   color: var(--pluto-muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.9;
 }
 .pluto-dash .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -686,8 +693,8 @@
   border-color: #8bcaf0;
   box-shadow: 0 8px 20px #4b9bca18;
 }
-.pluto-dash .quick b { display: block; font-size: 21px; color: var(--pluto-blue); margin-bottom: 5px; }
-.pluto-dash .quick span { font-size: 10px; }
+.pluto-dash .quick b { display: block; font-size: 23px; color: var(--pluto-blue); margin-bottom: 5px; }
+.pluto-dash .quick span { font-size: 12px; }
 
 .pluto-dash .modal-backdrop {
   position: fixed;
@@ -716,7 +723,7 @@
   align-items: center;
   margin-bottom: 15px;
 }
-.pluto-dash .modal-top span { font-size: 10px; color: #7891aa; }
+.pluto-dash .modal-top span { font-size: 12px; color: #7891aa; }
 .pluto-dash .modal-close {
   width: 34px;
   height: 34px;
@@ -725,11 +732,11 @@
   background: white;
   color: var(--pluto-ink);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 20px;
 }
-.pluto-dash .news-modal h2 { font-size: 18px; line-height: 1.9; margin: 0 0 8px; }
+.pluto-dash .news-modal h2 { font-size: 20px; line-height: 1.9; margin: 0 0 8px; }
 .pluto-dash .modal-summary {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 2.1;
   color: #7189a4;
   margin: 0 0 16px;
@@ -742,11 +749,11 @@
   border-radius: 12px;
   padding: 10px 12px;
 }
-.pluto-dash .info-cell small { display: block; color: #8ca1b8; font-size: 9px; margin-bottom: 4px; }
-.pluto-dash .info-cell b { font-size: 11px; }
+.pluto-dash .info-cell small { display: block; color: #8ca1b8; font-size: 11px; margin-bottom: 4px; }
+.pluto-dash .info-cell b { font-size: 13px; }
 .pluto-dash .modal-section { border-top: 1px solid #e2edf6; padding-top: 13px; margin-top: 13px; }
-.pluto-dash .modal-section h4 { font-size: 11px; margin: 0 0 7px; }
-.pluto-dash .modal-section p { font-size: 11px; color: #7189a4; line-height: 2; margin: 0; }
+.pluto-dash .modal-section h4 { font-size: 13px; margin: 0 0 7px; }
+.pluto-dash .modal-section p { font-size: 13px; color: #7189a4; line-height: 2; margin: 0; }
 .pluto-dash .modal-footer { display: flex; justify-content: flex-start; gap: 8px; margin-top: 18px; }
 .pluto-dash .modal-btn {
   border: 1px solid #cfe2f2;
@@ -754,7 +761,7 @@
   color: var(--pluto-ink);
   border-radius: 11px;
   padding: 9px 15px;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -767,7 +774,7 @@
 }
 
 .pluto-dash .empty {
-  font-size: 11px;
+  font-size: 13px;
   color: #91a6bd;
   padding: 18px;
   text-align: center;
@@ -786,11 +793,11 @@
   .pluto-dash .queue-days { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .pluto-dash .welcome h1 { font-size: 17px; }
+  .pluto-dash .welcome h1 { font-size: 19px; }
   .pluto-dash .welcome-date { display: none; }
   .pluto-dash .stats { gap: 8px; }
   .pluto-dash .stat { padding: 12px; min-height: 100px; }
-  .pluto-dash .stat strong { font-size: 19px; }
+  .pluto-dash .stat strong { font-size: 21px; }
   .pluto-dash .grid-main,
   .pluto-dash .bottom-grid { grid-template-columns: 1fr; }
   .pluto-dash .grid-main .performance-panel,
