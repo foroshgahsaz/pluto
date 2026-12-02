@@ -8,6 +8,7 @@ use App\Services\Sms\LogSmsGateway;
 use App\Support\Tenancy\SiteContext;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
         // Runflare/MySQL: utf8mb4 indexes max key length is 1000 bytes (255*4=1020).
         // 120 keeps single and two-column string indexes safely under the limit.
         Schema::defaultStringLength(120);
+
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
 
         Gate::before(function (User $user, string $ability) {
             if ($user->isSuperAdmin()) {
