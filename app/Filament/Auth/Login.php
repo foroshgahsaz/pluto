@@ -19,6 +19,7 @@ use Filament\Support\Components\Attributes\Unexposed;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Url;
 use SensitiveParameter;
@@ -210,20 +211,46 @@ class Login extends BaseLogin
     #[Exposed]
     public function authenticate(): ?LoginResponse
     {
+        Log::info('pluto.login.authenticate_hit', [
+            'mode' => $this->mode,
+            'ip' => request()->ip(),
+        ]);
+
         try {
             $this->rateLimit(5);
         } catch (TooManyRequestsException $exception) {
+            Log::warning('pluto.login.rate_limited', ['seconds' => $exception->secondsUntilAvailable]);
             $this->getRateLimitedNotification($exception)?->send();
 
             return null;
         }
 
-        $data = $this->form->getState();
+        try {
+            $data = $this->form->getState();
+        } catch (Throwable $e) {
+            Log::error('pluto.login.form_state_failed', [
+                'message' => $e->getMessage(),
+            ]);
+            throw $e;
+        }
+
         $credentials = $this->getCredentialsFromFormData($data);
+        Log::info('pluto.login.credentials_resolved', [
+            'has_mobile' => ! empty($credentials['mobile']),
+            'has_email' => ! empty($credentials['email']),
+            'mobile' => $credentials['mobile'] ?? null,
+            'email' => $credentials['email'] ?? null,
+        ]);
 
         $user = $this->findUserForCredentials($credentials);
+        $passwordOk = $user ? Hash::check((string) $credentials['password'], $user->password) : false;
 
-        if (! $user || ! Hash::check((string) $credentials['password'], $user->password)) {
+        Log::info('pluto.login.lookup', [
+            'user_id' => $user?->id,
+            'password_ok' => $passwordOk,
+        ]);
+
+        if (! $user || ! $passwordOk) {
             $this->auditFailure(
                 method: 'password',
                 mobile: $credentials['mobile'] ?? null,
@@ -234,6 +261,7 @@ class Login extends BaseLogin
         }
 
         if (! $this->isUserAllowedToAccessPanel($user)) {
+            Log::warning('pluto.login.panel_denied', ['user_id' => $user->id]);
             $this->auditFailure(
                 user: $user,
                 method: 'password',
@@ -244,11 +272,19 @@ class Login extends BaseLogin
             $this->throwFailureValidationException();
         }
 
-        return $this->completeLogin(
+        $response = $this->completeLogin(
             $user,
             remember: (bool) ($data['remember'] ?? false),
             method: 'password',
         );
+
+        Log::info('pluto.login.complete', [
+            'user_id' => $user->id,
+            'auth_check' => Filament::auth()->check(),
+            'session_id' => request()->session()->getId(),
+        ]);
+
+        return $response;
     }
 
     protected function throwFailureValidationException(): never
