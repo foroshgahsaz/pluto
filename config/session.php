@@ -18,7 +18,7 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'database'),
+    'driver' => env('SESSION_DRIVER', 'file'),
 
     /*
     |--------------------------------------------------------------------------
@@ -156,7 +156,9 @@ return [
     |
     */
 
-    'domain' => env('SESSION_DOMAIN'),
+    'domain' => ($sessionDomain = env('SESSION_DOMAIN')) === null || $sessionDomain === '' || $sessionDomain === 'null'
+        ? null
+        : $sessionDomain,
 
     /*
     |--------------------------------------------------------------------------
@@ -169,7 +171,13 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    'secure' => filter_var(
+        env(
+            'SESSION_SECURE_COOKIE',
+            str_starts_with((string) env('APP_URL', ''), 'https://')
+        ),
+        FILTER_VALIDATE_BOOLEAN
+    ),
 
     /*
     |--------------------------------------------------------------------------

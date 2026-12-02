@@ -28,11 +28,20 @@ class RepairAdminAccessCommand extends Command
         $this->line('sessions_table='.(Schema::hasTable('sessions') ? 'yes' : 'no'));
 
         $sessionsPath = storage_path('framework/sessions');
+        if (! is_dir($sessionsPath)) {
+            @mkdir($sessionsPath, 0775, true);
+        }
         $this->line('sessions_path='.$sessionsPath);
         $this->line('sessions_path_writable='.(is_dir($sessionsPath) && is_writable($sessionsPath) ? 'yes' : 'no'));
 
-        if (! config('app.key')) {
-            $this->error('APP_KEY is empty. Set it in Runflare Env, then run: php artisan config:clear && php artisan config:cache');
+        $appKey = (string) config('app.key');
+        if ($appKey === '') {
+            $this->error('APP_KEY is empty. Set it in Runflare Env (without quotes), then: php artisan config:clear && php artisan config:cache');
+
+            return self::FAILURE;
+        }
+        if (str_starts_with($appKey, '"') || str_starts_with($appKey, "'")) {
+            $this->error('APP_KEY still has quotes. Remove surrounding quotes in Runflare Env and recache config.');
 
             return self::FAILURE;
         }
