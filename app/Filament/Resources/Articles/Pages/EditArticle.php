@@ -24,6 +24,11 @@ class EditArticle extends EditRecord
 
     protected static string $resource = ArticleResource::class;
 
+    /** @var array<string, mixed> */
+    protected array $extraBodyAttributes = [
+        'class' => 'pluto-article-form-page',
+    ];
+
     protected function mutateFormDataBeforeFill(array $data): array
     {
         /** @var Article $record */
