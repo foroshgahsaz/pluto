@@ -813,18 +813,41 @@
   max-width: none !important;
 }
 
-/* Own CSS grid — avoid Filament 12-col nesting that crushed aside selects */
+/* WordPress-style editor: main grows, sidebar fixed width beside it */
+.pluto-article-form-page .pluto-article-layout.fi-sc-flex,
 .pluto-article-form-page .pluto-article-layout {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 1.1rem !important;
-  align-items: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.15rem !important;
+  align-items: stretch !important;
   width: 100% !important;
 }
 
 @media (min-width: 1024px) {
+  .pluto-article-form-page .pluto-article-layout.fi-sc-flex,
   .pluto-article-form-page .pluto-article-layout {
-    grid-template-columns: minmax(0, 2.1fr) minmax(280px, 0.95fr) !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+  }
+
+  .pluto-article-form-page .pluto-article-layout > .fi-growable,
+  .pluto-article-form-page .pluto-article-layout > div:has(.pluto-article-main) {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .pluto-article-form-page .pluto-article-layout > div:has(.pluto-article-aside),
+  .pluto-article-form-page .pluto-article-aside {
+    flex: 0 0 340px !important;
+    width: 340px !important;
+    max-width: 340px !important;
+  }
+
+  .pluto-article-form-page .pluto-article-aside {
+    position: sticky;
+    top: 5.5rem;
   }
 }
 
@@ -1044,5 +1067,11 @@
 @media (max-width: 1023px) {
   .pluto-article-form-page .pluto-article-layout {
     gap: 0.9rem !important;
+  }
+
+  .pluto-article-form-page .pluto-article-aside {
+    position: static;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }

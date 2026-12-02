@@ -38,6 +38,8 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('بخش ۱ از ۴', $source);
         $this->assertStringContainsString("->prefix('/news/')", $source);
         $this->assertStringContainsString('->columns(1)', $source);
+        $this->assertStringContainsString('Flex::make', $source);
+        $this->assertStringContainsString('->grow()', $source);
         $this->assertStringNotContainsString('Grid::make', $source);
     }
 
@@ -81,7 +83,8 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('.pluto-article-form-page', $css);
         $this->assertStringContainsString('.pluto-article-card', $css);
         $this->assertStringContainsString('.pluto-article-blocks-empty', $css);
-        $this->assertStringContainsString('minmax(280px, 0.95fr)', $css);
+        $this->assertStringContainsString('flex: 0 0 340px', $css);
+        $this->assertStringContainsString('position: sticky', $css);
         $this->assertStringContainsString('writing-mode: horizontal-tb', $css);
     }
 }
