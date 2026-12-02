@@ -21,6 +21,9 @@ return [
         'super_admin_password' => env('SEED_SUPER_ADMIN_PASSWORD', 'ChangeMe!23456'),
         'central_site_name' => env('SEED_CENTRAL_SITE_NAME', 'سایت مرکزی'),
         'central_site_slug' => env('SEED_CENTRAL_SITE_SLUG', 'central'),
+        // Full QA dataset (users/roles/sites/articles/forms/…). Off by default.
+        'demo_content' => (bool) env('SEED_DEMO_CONTENT', false),
+        'demo_password' => env('SEED_DEMO_PASSWORD', 'DemoPass1234'),
     ],
 
     'security' => [
