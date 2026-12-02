@@ -7,9 +7,12 @@ use App\Models\User;
 use App\Services\Sms\LogSmsGateway;
 use App\Support\Tenancy\SiteContext;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
+use Livewire\Mechanisms\HandleRequests\EndpointResolver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -37,6 +40,13 @@ class AppServiceProvider extends ServiceProvider
                 URL::forceScheme('https');
             }
         }
+
+        // Runflare nginx serves missing *.js as HTTP 404 even when Laravel
+        // streams Livewire's dynamic script route. Prefer a non-.js route, and
+        // keep published public/vendor/livewire assets as the primary path.
+        Livewire::setScriptRoute(function ($handle) {
+            return Route::get(EndpointResolver::prefix().'/script', $handle);
+        });
 
         Gate::before(function (User $user, string $ability) {
             if ($user->isSuperAdmin()) {
