@@ -176,6 +176,7 @@ return [
         env(
             'SESSION_SECURE_COOKIE',
             str_starts_with((string) env('APP_URL', ''), 'https://')
+                || filter_var(env('FORCE_HTTPS', false), FILTER_VALIDATE_BOOLEAN)
         ),
         FILTER_VALIDATE_BOOLEAN
     ),
