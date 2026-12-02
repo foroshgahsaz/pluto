@@ -11,6 +11,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\FontProviders\BunnyFontProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -41,6 +42,8 @@ class AdminPanelProvider extends PanelProvider
                 'warning' => Color::hex('#e5bd70'),
                 'gray' => Color::Slate,
             ])
+            // Full-bleed content; 40px left/right gutters come from pluto-dashboard.css.
+            ->maxContentWidth(Width::Full)
             // Intentionally NOT discovering Filament/Pages/Auth — auth pages must
             // only be registered via ->login() or they collide with the login route.
             // Keep Login at App\Filament\Auth\Login (not under Pages/) for Runflare.
@@ -72,7 +75,9 @@ class AdminPanelProvider extends PanelProvider
     {
         FilamentView::registerRenderHook(
             PanelsRenderHook::HEAD_END,
-            fn (): string => Blade::render('<link rel="stylesheet" href="{{ asset(\'css/pluto-dashboard.css\') }}">'),
+            fn (): string => Blade::render(
+                '<link rel="stylesheet" href="{{ asset(\'css/pluto-dashboard.css\') }}?v={{ @filemtime(public_path(\'css/pluto-dashboard.css\')) ?: 1 }}">'
+            ),
         );
     }
 }
