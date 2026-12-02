@@ -50,6 +50,10 @@ foreach ($keys as $key) {
         continue;
     }
 
+    if ($key === 'APP_URL') {
+        $value = rtrim($value, '/');
+    }
+
     $_ENV[$key] = $value;
     $_SERVER[$key] = $value;
     putenv($key.'='.$value);

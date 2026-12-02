@@ -30,12 +30,12 @@ class AppServiceProvider extends ServiceProvider
         // 120 keeps single and two-column string indexes safely under the limit.
         Schema::defaultStringLength(120);
 
-        $appUrl = (string) config('app.url');
+        $appUrl = rtrim((string) config('app.url'), '/');
         if ($appUrl !== '') {
-            URL::forceRootUrl(rtrim($appUrl, '/'));
-        }
-        if (str_starts_with($appUrl, 'https://')) {
-            URL::forceScheme('https');
+            URL::forceRootUrl($appUrl);
+            if (str_starts_with($appUrl, 'https://')) {
+                URL::forceScheme('https');
+            }
         }
 
         Gate::before(function (User $user, string $ability) {
