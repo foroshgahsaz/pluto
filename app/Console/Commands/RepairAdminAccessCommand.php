@@ -26,6 +26,7 @@ class RepairAdminAccessCommand extends Command
         $this->line('session.domain='.var_export(config('session.domain'), true));
         $this->line('session.same_site='.var_export(config('session.same_site'), true));
         $this->line('sessions_table='.(Schema::hasTable('sessions') ? 'yes' : 'no'));
+        $this->line('livewire_assets_published='.(is_file(public_path('vendor/livewire/manifest.json')) ? 'yes' : 'NO — run: php artisan vendor:publish --tag=livewire:assets --force'));
 
         $sessionsPath = storage_path('framework/sessions');
         if (! is_dir($sessionsPath)) {
@@ -100,12 +101,13 @@ class RepairAdminAccessCommand extends Command
         }
 
         $this->comment('If login still bounces:');
-        $this->comment('  1) Set SESSION_DRIVER=database (shared MySQL across pods)');
-        $this->comment('  2) APP_URL without trailing slash');
-        $this->comment('  3) php artisan config:clear && php artisan config:cache');
+        $this->comment('  1) php artisan vendor:publish --tag=livewire:assets --force   # Runflare nginx 404s dynamic Livewire .js');
+        $this->comment('  2) Set SESSION_DRIVER=database (shared MySQL across pods)');
+        $this->comment('  3) APP_URL without trailing slash');
+        $this->comment('  4) php artisan config:clear && php artisan config:cache');
         $this->newLine();
         $this->comment('Useful checks:');
-        $this->comment('  php -r \'foreach (glob("storage/framework/sessions/*") as $f) { echo basename($f)."\\n".file_get_contents($f)."\\n\\n"; }\'');
+        $this->comment('  curl -sI "$APP_URL/vendor/livewire/livewire.min.js" | head -1   # must be HTTP 200');
         $this->comment('  tail -n 80 storage/logs/laravel-'.date('Y-m-d').'.log');
 
         return Hash::check($password, $user->password) ? self::SUCCESS : self::FAILURE;

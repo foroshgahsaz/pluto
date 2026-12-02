@@ -14,7 +14,7 @@ class BootstrapAdminCommand extends Command
     protected $signature = 'pluto:bootstrap-admin
         {--mobile=09121111111 : Fixed admin mobile (does not read SEED_* env)}
         {--email=root@pluto.local : Fixed admin email}
-        {--password=PlutoAdmin!23456 : Fixed admin password}';
+        {--password=PlutoAdmin23456 : Fixed admin password (no shell metacharacters)}';
 
     protected $description = 'Create/reset a fixed super admin (hardcoded defaults, independent of SEED_* env)';
 
