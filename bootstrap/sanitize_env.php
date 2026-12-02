@@ -16,6 +16,9 @@ $keys = [
     'SEED_SUPER_ADMIN_MOBILE',
     'SEED_SUPER_ADMIN_EMAIL',
     'SEED_SUPER_ADMIN_NAME',
+    'BACKUP_MAIL_TO',
+    'MAIL_FROM_ADDRESS',
+    'MAIL_FROM_NAME',
 ];
 
 $stripQuotes = static function (string $value): string {
