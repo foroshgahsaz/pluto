@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Articles\Pages;
 use App\Enums\ArticleStatus;
 use App\Filament\Concerns\GuardsAuthorizedSiteId;
 use App\Filament\Resources\Articles\ArticleResource;
+use App\Models\Article;
 use App\Services\Editorial\ArticleRevisionRecorder;
 use App\Services\Editorial\StoreArticleFeaturedImage;
 use App\Services\Editorial\SyncArticleKeywords;
@@ -16,6 +17,11 @@ class CreateArticle extends CreateRecord
     use GuardsAuthorizedSiteId;
 
     protected static string $resource = ArticleResource::class;
+
+    /** @var array<string, mixed> */
+    protected array $extraBodyAttributes = [
+        'class' => 'pluto-article-form-page',
+    ];
 
     /** @var list<string> */
     public array $keyword_list = [];
@@ -37,7 +43,7 @@ class CreateArticle extends CreateRecord
         $featuredImage = $this->form->getState()['featured_image'] ?? null;
         $keywords = $this->form->getState()['keyword_list'] ?? $this->keyword_list;
 
-        /** @var \App\Models\Article $article */
+        /** @var Article $article */
         $article = parent::handleRecordCreation($data);
 
         app(SyncArticleKeywords::class)->handle($article, is_array($keywords) ? $keywords : []);

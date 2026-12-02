@@ -803,3 +803,171 @@
   .pluto-dash .grid-main .performance-panel,
   .pluto-dash .bottom-grid .quick-panel { grid-column: auto; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Article create/edit — two-column editorial workspace                */
+/* ------------------------------------------------------------------ */
+.pluto-article-form-page .fi-resource-edit-record-page,
+.pluto-article-form-page .fi-resource-create-record-page,
+.pluto-article-form-page .fi-sc {
+  max-width: none !important;
+}
+
+.pluto-article-form-page .pluto-article-layout {
+  gap: 1.1rem !important;
+  align-items: start !important;
+}
+
+.pluto-article-form-page .pluto-article-main,
+.pluto-article-form-page .pluto-article-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pluto-article-form-page .pluto-article-card.fi-section,
+.pluto-article-form-page .fi-section.pluto-article-card {
+  background: #ffffff !important;
+  border: 1px solid #e4eef7 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 28px rgba(57, 112, 160, 0.07) !important;
+  overflow: hidden;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-section-header {
+  padding: 1.05rem 1.25rem 0.55rem !important;
+  align-items: flex-start !important;
+  gap: 0.85rem !important;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-section-content-ctn,
+.pluto-article-form-page .pluto-article-card .fi-section-content {
+  padding: 0.35rem 1.25rem 1.25rem !important;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-section-header-heading {
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  color: var(--pluto-ink) !important;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-section-header-description {
+  font-size: 0.8rem !important;
+  color: #8aa0b8 !important;
+  margin-top: 0.15rem !important;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-icon-btn,
+.pluto-article-form-page .pluto-article-card .fi-section-header-icon {
+  background: #eaf3ff !important;
+  color: #4f7fd8 !important;
+  border-radius: 12px !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+}
+
+.pluto-article-form-page .pluto-article-step-badge,
+.pluto-article-form-page .pluto-article-step-badge.fi-btn,
+.pluto-article-form-page .pluto-article-step-badge.fi-ac-btn-action {
+  background: #eaf3ff !important;
+  color: #4f7fd8 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  padding: 0.35rem 0.75rem !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+
+.pluto-article-form-page .fi-fo-field-wrp-label label,
+.pluto-article-form-page .fi-fo-field-wrp-label span {
+  font-size: 0.82rem !important;
+  font-weight: 650 !important;
+  color: #4b6480 !important;
+}
+
+.pluto-article-form-page .fi-input,
+.pluto-article-form-page .fi-select-input,
+.pluto-article-form-page .fi-textarea,
+.pluto-article-form-page .fi-fo-rich-editor {
+  border-radius: 12px !important;
+}
+
+.pluto-article-form-page .fi-input,
+.pluto-article-form-page .fi-select-input,
+.pluto-article-form-page .fi-textarea {
+  border-color: #d9e6f2 !important;
+  background: #fcfeff !important;
+  min-height: 2.65rem;
+}
+
+.pluto-article-form-page .fi-fo-field-wrp-helper-text,
+.pluto-article-form-page .fi-fo-field-wrp-hint {
+  color: #91a6bd !important;
+  font-size: 0.75rem !important;
+}
+
+.pluto-article-form-page .pluto-article-body-editor .fi-fo-rich-editor,
+.pluto-article-form-page .fi-fo-rich-editor {
+  border: 1px solid #d9e6f2 !important;
+  background: #f7fafc !important;
+  min-height: 220px;
+}
+
+.pluto-article-form-page .pluto-article-blocks-empty {
+  background: #f4f7fb;
+  border: 1px solid #e3edf6;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  color: #7189a4;
+}
+
+.pluto-article-form-page .pluto-article-blocks-empty strong {
+  display: block;
+  color: var(--pluto-ink);
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+
+.pluto-article-form-page .pluto-article-blocks-empty p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+
+.pluto-article-form-page .pluto-article-card--publish .fi-fo-toggle {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #eef4f9;
+}
+
+.pluto-article-form-page .pluto-article-card--publish .fi-fo-toggle:last-of-type {
+  border-bottom: 0;
+}
+
+.pluto-article-form-page .pluto-article-featured-upload .fi-fo-file-upload,
+.pluto-article-form-page .pluto-article-card--media .filepond--panel-root,
+.pluto-article-form-page .pluto-article-card--media .filepond--drop-label {
+  border-radius: 16px !important;
+}
+
+.pluto-article-form-page .pluto-article-card--media .filepond--root {
+  min-height: 150px;
+  background: #f8fbfe;
+  border: 1.5px dashed #c9dced;
+  border-radius: 16px;
+}
+
+.pluto-article-form-page .fi-badge,
+.pluto-article-form-page .fi-fo-tags-input .fi-badge {
+  background: #eaf3ff !important;
+  color: #3f6fbf !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 1024px) {
+  .pluto-article-form-page .pluto-article-layout {
+    gap: 0.9rem !important;
+  }
+}

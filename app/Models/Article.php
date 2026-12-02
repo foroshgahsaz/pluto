@@ -31,6 +31,7 @@ class Article extends Model
         'slug',
         'summary',
         'body',
+        'content_blocks',
         'status',
         'is_featured',
         'is_selected',
@@ -54,6 +55,7 @@ class Article extends Model
             'published_at' => 'datetime',
             'revision_count' => 'integer',
             'view_count' => 'integer',
+            'content_blocks' => 'array',
         ];
     }
 
