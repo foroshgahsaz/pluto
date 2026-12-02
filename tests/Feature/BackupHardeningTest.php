@@ -141,4 +141,15 @@ class BackupHardeningTest extends TestCase
         $this->expectException(\Exception::class);
         app(BackupRecorder::class)->runNow($user);
     }
+
+    public function test_backup_mail_config_has_valid_fallback_emails(): void
+    {
+        $to = config('backup.notifications.mail.to');
+        $from = config('backup.notifications.mail.from.address');
+
+        $this->assertIsString($to);
+        $this->assertIsString($from);
+        $this->assertNotFalse(filter_var($to, FILTER_VALIDATE_EMAIL));
+        $this->assertNotFalse(filter_var($from, FILTER_VALIDATE_EMAIL));
+    }
 }

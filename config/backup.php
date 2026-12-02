@@ -238,11 +238,19 @@ return [
         'notifiable' => Notifiable::class,
 
         'mail' => [
-            'to' => env('BACKUP_MAIL_TO', 'backups@example.com'),
+            // Empty BACKUP_MAIL_TO must not crash boot (Spatie validates emails eagerly).
+            // Mail channels above are already disabled when BACKUP_MAIL_TO is blank.
+            'to' => filled(env('BACKUP_MAIL_TO'))
+                ? env('BACKUP_MAIL_TO')
+                : 'backups@example.com',
 
             'from' => [
-                'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-                'name' => env('MAIL_FROM_NAME', 'Example'),
+                'address' => filled(env('MAIL_FROM_ADDRESS'))
+                    ? env('MAIL_FROM_ADDRESS')
+                    : 'hello@example.com',
+                'name' => filled(env('MAIL_FROM_NAME'))
+                    ? env('MAIL_FROM_NAME')
+                    : env('APP_NAME', 'Pluto'),
             ],
         ],
 
