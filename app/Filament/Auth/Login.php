@@ -13,11 +13,15 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
+use Filament\Schemas\Schema;
+use Filament\Support\Components\Attributes\Exposed;
+use Filament\Support\Components\Attributes\Unexposed;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Url;
+use SensitiveParameter;
 use Throwable;
 
 class Login extends BaseLogin
@@ -25,11 +29,13 @@ class Login extends BaseLogin
     #[Url]
     public string $mode = 'password';
 
+    #[Unexposed]
     public function getTitle(): string|Htmlable
     {
         return 'ورود به پنل پلوتون';
     }
 
+    #[Unexposed]
     public function getHeading(): string|Htmlable|null
     {
         return $this->mode === 'otp'
@@ -37,6 +43,7 @@ class Login extends BaseLogin
             : 'ورود با نام کاربری و رمز عبور';
     }
 
+    #[Exposed]
     public function switchToOtp(): void
     {
         $this->mode = 'otp';
@@ -44,6 +51,7 @@ class Login extends BaseLogin
         $this->form->fill();
     }
 
+    #[Exposed]
     public function switchToPassword(): void
     {
         $this->mode = 'password';
@@ -51,7 +59,10 @@ class Login extends BaseLogin
         $this->form->fill();
     }
 
-    public function getFormActions(): array
+    /**
+     * @return array<\Filament\Actions\Action | \Filament\Actions\ActionGroup>
+     */
+    protected function getFormActions(): array
     {
         if ($this->mode === 'otp') {
             return [
@@ -98,6 +109,7 @@ class Login extends BaseLogin
             ->submit('verifyOtp');
     }
 
+    #[Exposed]
     public function requestOtp(OtpService $otpService): void
     {
         try {
@@ -118,6 +130,7 @@ class Login extends BaseLogin
             ->send();
     }
 
+    #[Exposed]
     public function verifyOtp(OtpService $otpService): ?LoginResponse
     {
         try {
@@ -141,7 +154,8 @@ class Login extends BaseLogin
         return $this->completeLogin($user, remember: false, method: 'otp');
     }
 
-    public function form(\Filament\Schemas\Schema $schema): \Filament\Schemas\Schema
+    #[Unexposed]
+    public function form(Schema $schema): Schema
     {
         if ($this->mode === 'otp') {
             return $schema
@@ -176,7 +190,7 @@ class Login extends BaseLogin
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
-    protected function getCredentialsFromFormData(array $data): array
+    protected function getCredentialsFromFormData(#[SensitiveParameter] array $data): array
     {
         $login = trim((string) ($data['login'] ?? ''));
 
@@ -193,6 +207,7 @@ class Login extends BaseLogin
         ];
     }
 
+    #[Exposed]
     public function authenticate(): ?LoginResponse
     {
         try {
@@ -218,7 +233,7 @@ class Login extends BaseLogin
             $this->throwFailureValidationException();
         }
 
-        if (! $user->canAccessPanel(Filament::getCurrentOrDefaultPanel())) {
+        if (! $this->isUserAllowedToAccessPanel($user)) {
             $this->auditFailure(
                 user: $user,
                 method: 'password',
@@ -263,8 +278,6 @@ class Login extends BaseLogin
     {
         Filament::auth()->login($user, $remember);
 
-        // Regenerate + forced persist: required on some proxied hosts where the
-        // redirect response otherwise leaves before the session write lands.
         request()->session()->regenerate(true);
         request()->session()->put('pluto_auth_guard', Filament::getAuthGuard());
         request()->session()->save();
@@ -277,7 +290,7 @@ class Login extends BaseLogin
 
             app(LoginAuditor::class)->record('login_success', user: $user, method: $method);
         } catch (Throwable) {
-            // Never block a successful auth because auditing failed.
+            // Never block successful auth because auditing failed.
         }
 
         return app(LoginResponse::class);

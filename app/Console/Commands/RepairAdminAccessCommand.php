@@ -97,6 +97,11 @@ class RepairAdminAccessCommand extends Command
         $this->newLine();
         $this->comment('If login still bounces, set SESSION_DRIVER=file , ensure APP_KEY is stable, then:');
         $this->comment('  php artisan config:clear && php artisan config:cache');
+        $this->newLine();
+        $this->comment('Useful checks (copy/paste):');
+        $this->comment('  php artisan about');
+        $this->comment('  php artisan route:list --path=admin');
+        $this->comment('  tail -n 80 storage/logs/laravel.log');
 
         return Hash::check($password, $user->password) ? self::SUCCESS : self::FAILURE;
     }
