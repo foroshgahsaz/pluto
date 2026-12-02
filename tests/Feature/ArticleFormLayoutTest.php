@@ -37,6 +37,8 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('pluto-article-layout', $source);
         $this->assertStringContainsString('بخش ۱ از ۴', $source);
         $this->assertStringContainsString("->prefix('/news/')", $source);
+        $this->assertStringContainsString('->columns(1)', $source);
+        $this->assertStringNotContainsString('Grid::make', $source);
     }
 
     public function test_edit_article_page_renders_redesigned_sections(): void
@@ -79,5 +81,7 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('.pluto-article-form-page', $css);
         $this->assertStringContainsString('.pluto-article-card', $css);
         $this->assertStringContainsString('.pluto-article-blocks-empty', $css);
+        $this->assertStringContainsString('minmax(280px, 0.95fr)', $css);
+        $this->assertStringContainsString('writing-mode: horizontal-tb', $css);
     }
 }

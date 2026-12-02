@@ -813,16 +813,29 @@
   max-width: none !important;
 }
 
+/* Own CSS grid — avoid Filament 12-col nesting that crushed aside selects */
 .pluto-article-form-page .pluto-article-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   gap: 1.1rem !important;
   align-items: start !important;
+  width: 100% !important;
+}
+
+@media (min-width: 1024px) {
+  .pluto-article-form-page .pluto-article-layout {
+    grid-template-columns: minmax(0, 2.1fr) minmax(280px, 0.95fr) !important;
+  }
 }
 
 .pluto-article-form-page .pluto-article-main,
 .pluto-article-form-page .pluto-article-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .pluto-article-form-page .pluto-article-card.fi-section,
@@ -831,7 +844,9 @@
   border: 1px solid #e4eef7 !important;
   border-radius: 22px !important;
   box-shadow: 0 10px 28px rgba(57, 112, 160, 0.07) !important;
-  overflow: hidden;
+  overflow: visible;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .pluto-article-form-page .pluto-article-card .fi-section-header {
@@ -843,6 +858,25 @@
 .pluto-article-form-page .pluto-article-card .fi-section-content-ctn,
 .pluto-article-form-page .pluto-article-card .fi-section-content {
   padding: 0.35rem 1.25rem 1.25rem !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-section-content.fi-grid,
+.pluto-article-form-page .pluto-article-card .fi-section-content.fi-sc {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  grid-template-columns: none !important;
+}
+
+.pluto-article-form-page .pluto-article-card .fi-grid-col,
+.pluto-article-form-page .pluto-article-card .fi-fo-field-wrp,
+.pluto-article-form-page .pluto-article-card .fi-sc-component {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  grid-column: auto !important;
 }
 
 .pluto-article-form-page .pluto-article-card .fi-section-header-heading {
@@ -864,6 +898,7 @@
   border-radius: 12px !important;
   width: 2.25rem !important;
   height: 2.25rem !important;
+  flex-shrink: 0 !important;
 }
 
 .pluto-article-form-page .pluto-article-step-badge,
@@ -879,6 +914,7 @@
   box-shadow: none !important;
   opacity: 1 !important;
   pointer-events: none;
+  white-space: nowrap !important;
 }
 
 .pluto-article-form-page .fi-fo-field-wrp-label label,
@@ -886,21 +922,56 @@
   font-size: 0.82rem !important;
   font-weight: 650 !important;
   color: #4b6480 !important;
+  white-space: normal !important;
 }
 
-.pluto-article-form-page .fi-input,
+.pluto-article-form-page .fi-input-wrp,
+.pluto-article-form-page .fi-select-input,
+.pluto-article-form-page .fi-fo-select,
+.pluto-article-form-page .fi-fo-date-time-picker,
+.pluto-article-form-page .choices,
+.pluto-article-form-page .fi-fo-tags-input {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.pluto-article-form-page .fi-input-wrp,
 .pluto-article-form-page .fi-select-input,
 .pluto-article-form-page .fi-textarea,
 .pluto-article-form-page .fi-fo-rich-editor {
   border-radius: 12px !important;
 }
 
+.pluto-article-form-page .fi-input-wrp,
+.pluto-article-form-page .fi-select-input {
+  border: 1px solid #d9e6f2 !important;
+  background: #fcfeff !important;
+  min-height: 2.65rem;
+}
+
 .pluto-article-form-page .fi-input,
-.pluto-article-form-page .fi-select-input,
 .pluto-article-form-page .fi-textarea {
+  width: 100% !important;
   border-color: #d9e6f2 !important;
   background: #fcfeff !important;
   min-height: 2.65rem;
+  border-radius: 12px !important;
+}
+
+.pluto-article-form-page .fi-select-input,
+.pluto-article-form-page .fi-fo-select .fi-select-input,
+.pluto-article-form-page .fi-fo-select button,
+.pluto-article-form-page .choices__inner,
+.pluto-article-form-page .choices__list--single,
+.pluto-article-form-page .choices__item,
+.pluto-article-form-page .fi-fo-select .fi-badge {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  writing-mode: horizontal-tb !important;
+  word-break: normal !important;
 }
 
 .pluto-article-form-page .fi-fo-field-wrp-helper-text,
@@ -914,6 +985,7 @@
   border: 1px solid #d9e6f2 !important;
   background: #f7fafc !important;
   min-height: 220px;
+  width: 100% !important;
 }
 
 .pluto-article-form-page .pluto-article-blocks-empty {
@@ -940,6 +1012,7 @@
 .pluto-article-form-page .pluto-article-card--publish .fi-fo-toggle {
   padding: 0.55rem 0;
   border-bottom: 1px solid #eef4f9;
+  width: 100% !important;
 }
 
 .pluto-article-form-page .pluto-article-card--publish .fi-fo-toggle:last-of-type {
@@ -957,16 +1030,18 @@
   background: #f8fbfe;
   border: 1.5px dashed #c9dced;
   border-radius: 16px;
+  width: 100% !important;
 }
 
-.pluto-article-form-page .fi-badge,
 .pluto-article-form-page .fi-fo-tags-input .fi-badge {
   background: #eaf3ff !important;
   color: #3f6fbf !important;
   border-radius: 999px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .pluto-article-form-page .pluto-article-layout {
     gap: 0.9rem !important;
   }
