@@ -19,10 +19,11 @@ Laravel 13 + Filament 5 application through Stage 8 (admin backend complete).
 4. `php artisan key:generate`
 5. Create database
 6. `php artisan migrate --seed`
-7. `php artisan storage:link` (public disk only)
-8. `npm install && npm run build` (if required)
-9. Configure queue worker + cron `schedule:run`
-10. Access `/admin` with seeded Super Admin; **change password immediately**
+7. Optional full QA dataset: `php artisan db:seed --class=DemoContentSeeder` (or `SEED_DEMO_CONTENT=true` before migrate --seed)
+8. `php artisan storage:link` (public disk only)
+9. `npm install && npm run build` (if required)
+10. Configure queue worker + cron `schedule:run`
+11. Access `/admin` with seeded Super Admin; **change password immediately**
 
 ## Verify
 ```bash

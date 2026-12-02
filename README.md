@@ -41,6 +41,19 @@ Default seeded Super Admin (change immediately):
 - Email: `admin@pluto.test`
 - Password: `ChangeMe!23456` (or `SEED_SUPER_ADMIN_PASSWORD`)
 
+### Full demo dataset (QA)
+
+For a populated system (regional sites, managers / editors / journalists, articles in every workflow status, media, forms, pages, menus, metrics):
+
+```bash
+php artisan db:seed --class=DemoContentSeeder
+# or: SEED_DEMO_CONTENT=true php artisan migrate --seed
+```
+
+All demo accounts share `SEED_DEMO_PASSWORD` (default `DemoPass1234`).  
+Examples: platform admin `09121111111`, Tehran regional admin `09122000101`, Tehran editor-in-chief `09122000102`.  
+Inactive `09129999991` / blocked `09129999992` are included for edge-case checks.
+
 OTP in local/test uses `OTP_SMS_DRIVER=log` and testing code `123456`.
 
 ## Tests

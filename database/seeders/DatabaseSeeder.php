@@ -11,6 +11,7 @@ use App\Models\Theme;
 use App\Models\User;
 use App\Services\Settings\SiteSettingsManager;
 use Illuminate\Database\Seeder;
+
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -135,5 +136,9 @@ class DatabaseSeeder extends Seeder
         $admin->sites()->syncWithoutDetaching([
             $central->id => ['is_primary' => true],
         ]);
+
+        if (config('pluto.seed.demo_content') && ! app()->bound('pluto.seeding_demo')) {
+            $this->call(DemoContentSeeder::class);
+        }
     }
 }

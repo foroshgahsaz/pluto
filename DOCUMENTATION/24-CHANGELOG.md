@@ -1,5 +1,12 @@
 # 24 — Changelog
 
+## 2026-12-02 — Demo content seeder
+
+### Added
+- `DemoContentSeeder`: multi-site QA dataset (roles, users, articles across all statuses, media, forms/submissions, pages, menus, homepage sections, metrics)
+- `SEED_DEMO_CONTENT` / `SEED_DEMO_PASSWORD` config hooks
+- `DemoContentSeederTest` (coverage + idempotency)
+
 ## 2026-11-10 — STAGE 12 master-prompt gap closure
 
 ### Added
