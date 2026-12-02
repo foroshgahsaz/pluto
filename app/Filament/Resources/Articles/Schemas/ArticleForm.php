@@ -18,10 +18,12 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Flex;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Size;
+use Filament\Support\Enums\VerticalAlignment;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -30,30 +32,30 @@ class ArticleForm
 {
     public static function configure(Schema $schema): Schema
     {
-        // Prevent EditRecord/CreateRecord defaultForm() from forcing columns(2),
-        // which squeezes nested selects into ~1-character-wide columns.
+        // columns(1) blocks EditRecord defaultForm() from forcing columns(2).
+        // Flex gives a real WordPress-style main + sticky sidebar row.
         return $schema
             ->columns(1)
             ->components([
-                Group::make()
-                    ->schema([
-                        Group::make()
-                            ->schema([
-                                static::contentSection(),
-                                static::customBlocksSection(),
-                                static::editorNoteSection(),
-                            ])
-                            ->extraAttributes(['class' => 'pluto-article-main']),
-
-                        Group::make()
-                            ->schema([
-                                static::classificationSection(),
-                                static::publishSeoSection(),
-                                static::featuredImageSection(),
-                                static::rejectionSection(),
-                            ])
-                            ->extraAttributes(['class' => 'pluto-article-aside']),
+                Flex::make([
+                    Group::make([
+                        static::contentSection(),
+                        static::customBlocksSection(),
+                        static::editorNoteSection(),
                     ])
+                        ->grow()
+                        ->extraAttributes(['class' => 'pluto-article-main']),
+
+                    Group::make([
+                        static::classificationSection(),
+                        static::publishSeoSection(),
+                        static::featuredImageSection(),
+                        static::rejectionSection(),
+                    ])
+                        ->extraAttributes(['class' => 'pluto-article-aside']),
+                ])
+                    ->from('lg')
+                    ->verticalAlignment(VerticalAlignment::Start)
                     ->extraAttributes(['class' => 'pluto-article-layout']),
             ]);
     }
