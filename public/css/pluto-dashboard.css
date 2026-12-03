@@ -140,6 +140,29 @@
   box-shadow: var(--pluto-shadow) !important;
 }
 
+/* Selects/datepickers must escape cards — never clip under overflow:hidden */
+.fi-panel-admin .fi-section,
+.fi-panel-admin .fi-section-content,
+.fi-panel-admin .fi-section-content-ctn,
+.fi-panel-admin .fi-sc-section,
+.fi-panel-admin .fi-fo-component-ctn,
+.fi-panel-admin .fi-fo-field-wrp,
+.fi-panel-admin .pluto-article-card,
+.fi-panel-admin .pluto-article-main,
+.fi-panel-admin .pluto-article-aside,
+.fi-panel-admin .pluto-article-layout {
+  overflow: visible !important;
+}
+
+.fi-panel-admin .fi-dropdown-panel,
+.fi-panel-admin .fi-select-list,
+.fi-panel-admin [role="listbox"],
+.fi-panel-admin .fi-fo-date-time-picker-panel,
+.fi-panel-admin .fi-fo-select-dropdown {
+  z-index: 80 !important;
+  position: absolute !important;
+}
+
 .fi-panel-admin .fi-section-content,
 .fi-panel-admin .fi-section-content-ctn,
 .fi-panel-admin .fi-ta-content,

@@ -3,22 +3,23 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Support\Access\SitePermission;
 
 class UserPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->can('users.view') || $user->isGlobalOperator();
+        return SitePermission::onAnySite($user, 'users.view');
     }
 
     public function view(User $actor, User $model): bool
     {
-        return $actor->can('users.view') || $actor->isGlobalOperator();
+        return SitePermission::onAnySite($actor, 'users.view');
     }
 
     public function create(User $user): bool
     {
-        return $user->can('users.create') || $user->isGlobalOperator();
+        return SitePermission::onAnySite($user, 'users.create');
     }
 
     public function update(User $actor, User $model): bool
@@ -28,7 +29,7 @@ class UserPolicy
             return false;
         }
 
-        return $actor->can('users.update') || $actor->isGlobalOperator();
+        return SitePermission::onAnySite($actor, 'users.update');
     }
 
     public function delete(User $actor, User $model): bool
@@ -41,12 +42,12 @@ class UserPolicy
             return false;
         }
 
-        return $actor->can('users.delete') || $actor->isGlobalOperator();
+        return SitePermission::onAnySite($actor, 'users.delete');
     }
 
     public function assignRoles(User $actor): bool
     {
-        return $actor->can('users.assign_roles') || $actor->isGlobalOperator();
+        return SitePermission::onAnySite($actor, 'users.assign_roles');
     }
 
     public function assignSuperAdmin(User $actor): bool

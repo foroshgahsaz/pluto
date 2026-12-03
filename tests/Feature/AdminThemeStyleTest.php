@@ -31,6 +31,8 @@ class AdminThemeStyleTest extends TestCase
         $this->assertStringContainsString("font-family: 'Abar Mid FaNum'", $css);
         $this->assertStringContainsString('/fonts/AbarMidFaNum-Regular.ttf', $css);
         $this->assertFileExists(public_path('fonts/AbarMidFaNum-Regular.ttf'));
+        $this->assertStringContainsString('overflow: visible !important', $css);
+        $this->assertStringContainsString('z-index: 80 !important', $css);
     }
 
     public function test_admin_panel_provider_is_registered(): void

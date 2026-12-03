@@ -16,8 +16,8 @@ class CreateMedia extends CreateRecord
 
     protected function handleRecordCreation(array $data): Model
     {
-        $state = $this->form->getState();
-        $upload = $state['upload'] ?? null;
+        // upload is dehydrated(false) so it is absent from getState(); read Livewire data.
+        $upload = $this->data['upload'] ?? $this->form->getState()['upload'] ?? null;
 
         $file = $this->resolveUploadedFile($upload);
 
