@@ -33,7 +33,7 @@ class RecentLoginActivity extends TableWidget
         return $table
             ->query($this->eventsQuery())
             ->columns([
-                TextColumn::make('created_at')->label('زمان')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('created_at')->label('زمان')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
                 TextColumn::make('event')->label('رویداد')->badge(),
                 TextColumn::make('method')->label('روش')->placeholder('—'),
                 TextColumn::make('mobile')->label('موبایل')->placeholder('—'),

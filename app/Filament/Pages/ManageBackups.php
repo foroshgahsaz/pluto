@@ -84,7 +84,7 @@ class ManageBackups extends Page implements HasTable
                     ->label('حجم')
                     ->formatStateUsing(fn (?int $state): string => $state ? number_format($state / 1024, 1).' KB' : '—'),
                 TextColumn::make('triggerer.name')->label('اجراکننده')->placeholder('زمان‌بند'),
-                TextColumn::make('finished_at')->label('زمان')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('finished_at')->label('زمان')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
                 TextColumn::make('message')
                     ->label('پیام / خطا')
                     ->wrap()

@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Pages\Schemas;
 use App\Support\Tenancy\AuthorizedSiteOptions;
 
 use App\Enums\PageStatus;
-use Filament\Forms\Components\DateTimePicker;
+use App\Forms\Components\JalaliDateTimePicker;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -39,8 +39,38 @@ class PageForm
                 ))
                 ->required()
                 ->default(PageStatus::Draft->value),
-            DateTimePicker::make('published_at')->label('زمان انتشار')->nullable(),
-            RichEditor::make('body')->label('محتوا')->columnSpanFull(),
+            JalaliDateTimePicker::make('published_at')->label('زمان انتشار')->nullable(),
+            RichEditor::make('body')
+                ->label('محتوا')
+                ->columnSpanFull()
+                ->fileAttachmentsDisk('public')
+                ->fileAttachmentsDirectory('editor-uploads')
+                ->fileAttachmentsVisibility('public')
+                ->toolbarButtons([
+                    'attachFiles',
+                    'blockquote',
+                    'bold',
+                    'bulletList',
+                    'codeBlock',
+                    'h1',
+                    'h2',
+                    'h3',
+                    'h4',
+                    'highlight',
+                    'italic',
+                    'lead',
+                    'link',
+                    'orderedList',
+                    'redo',
+                    'small',
+                    'strike',
+                    'textColor',
+                    'underline',
+                    'undo',
+                    'alignStart',
+                    'alignCenter',
+                    'alignEnd',
+                ]),
         ]);
     }
 }

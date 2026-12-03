@@ -8,6 +8,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
@@ -80,6 +81,21 @@ class User extends Authenticatable implements CanResetPasswordContract, Filament
         return $this->belongsToMany(Site::class)
             ->withPivot('is_primary')
             ->withTimestamps();
+    }
+
+    public function createdArticles(): HasMany
+    {
+        return $this->hasMany(Article::class, 'created_by');
+    }
+
+    public function editedArticles(): HasMany
+    {
+        return $this->hasMany(Article::class, 'editor_id');
+    }
+
+    public function publishedArticles(): HasMany
+    {
+        return $this->hasMany(Article::class, 'published_by');
     }
 
     public function canAccessPanel(Panel $panel): bool

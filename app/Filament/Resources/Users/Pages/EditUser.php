@@ -3,15 +3,23 @@
 namespace App\Filament\Resources\Users\Pages;
 
 use App\Filament\Resources\Users\UserResource;
+use App\Livewire\Admin\RelatedArticlesPanel;
 use App\Services\Access\SyncUserSiteRoles;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Schemas\Components\Livewire;
+use Filament\Schemas\Schema;
 
 class EditUser extends EditRecord
 {
     protected static string $resource = UserResource::class;
+
+    /** @var array<string, mixed> */
+    protected array $extraBodyAttributes = [
+        'class' => 'pluto-user-edit-page',
+    ];
 
     protected function getHeaderActions(): array
     {
@@ -20,6 +28,18 @@ class EditUser extends EditRecord
             ForceDeleteAction::make(),
             RestoreAction::make(),
         ];
+    }
+
+    public function content(Schema $schema): Schema
+    {
+        return $schema->components([
+            $this->getFormContentComponent(),
+            Livewire::make(RelatedArticlesPanel::class, fn (): array => [
+                'userId' => $this->getRecord()->getKey(),
+                'heading' => 'اخبار مرتبط با این کاربر',
+            ]),
+            $this->getRelationManagersContentComponent(),
+        ]);
     }
 
     /** @var list<array{site_id?:int|string, role?:string, is_primary?:bool}> */

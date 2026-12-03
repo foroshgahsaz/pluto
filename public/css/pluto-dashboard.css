@@ -1098,3 +1098,586 @@
     max-width: 100% !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Related articles panel (user/site edit) — queue-style cards         */
+/* ------------------------------------------------------------------ */
+.pluto-related-articles {
+  margin-top: 1.25rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--pluto-line);
+  border-radius: 22px;
+  box-shadow: var(--pluto-shadow);
+  padding: 1.15rem 1.2rem 1rem;
+}
+
+.pluto-related-articles__head h3 {
+  margin: 0;
+  color: var(--pluto-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pluto-related-articles__head p {
+  margin: 0.25rem 0 0;
+  color: var(--pluto-muted);
+  font-size: 0.82rem;
+}
+
+.pluto-related-articles__search {
+  margin: 1rem 0 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #fff;
+  border: 1px solid #d7e6f4;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  box-shadow: 0 6px 18px rgba(57, 112, 160, 0.06);
+}
+
+.pluto-related-articles__search-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.55rem;
+  display: grid;
+  place-items: center;
+  background: #168de0;
+  color: #fff;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.pluto-related-articles__search-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif;
+  font-size: 0.92rem;
+  color: var(--pluto-ink);
+}
+
+.pluto-related-articles__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
+  align-items: center;
+}
+
+.pluto-related-articles__chip {
+  border: 1px solid #d7e6f4;
+  background: #fff;
+  color: #5d7a97;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.pluto-related-articles__chip.is-active {
+  background: #12345e;
+  border-color: #12345e;
+  color: #fff;
+}
+
+.pluto-related-articles__chip strong {
+  font-weight: 700;
+}
+
+.pluto-related-articles__author {
+  margin-right: auto;
+  border: 1px solid #d7e6f4;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  background: #fff;
+  color: #5d7a97;
+  font-size: 0.78rem;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif;
+}
+
+.pluto-related-articles__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.pluto-related-articles__card {
+  display: grid;
+  grid-template-columns: 2rem 2.5rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #dceaf6;
+  background: #ffffffd9;
+  border-radius: 16px;
+  padding: 0.85rem 0.9rem;
+  transition: .2s;
+}
+
+.pluto-related-articles__card:hover {
+  border-color: #8fc9ef;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #4889b51a;
+  background: #fff;
+}
+
+.pluto-related-articles__num {
+  font-size: 0.75rem;
+  color: #8ca1b8;
+  border-left: 1px solid #e2edf6;
+  padding-left: 0.45rem;
+  text-align: center;
+}
+
+.pluto-related-articles__icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.8rem;
+  background: #e7f0ff;
+  border: 1px solid #a9c8ff;
+  display: grid;
+  place-items: center;
+  color: #17365d;
+}
+
+.pluto-related-articles__body strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+  color: var(--pluto-ink);
+}
+
+.pluto-related-articles__body small {
+  display: block;
+  color: #849ab4;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.pluto-related-articles__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.pluto-related-articles__meta .tag {
+  font-size: 0.7rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #c9e7f0;
+  background: #e8f8fb;
+  color: #1593a7;
+}
+
+.pluto-related-articles__meta .tag.time {
+  background: #fff5e3;
+  border-color: #f4d08a;
+  color: #c58d2b;
+}
+
+.pluto-related-articles__meta .tag.status-published,
+.pluto-related-articles__meta .tag.status-approved {
+  background: #e8f7f2;
+  border-color: #91d9c6;
+  color: #169879;
+}
+
+.pluto-related-articles__meta .tag.status-draft {
+  background: #edf3ff;
+  border-color: #b5caff;
+  color: #4278d5;
+}
+
+.pluto-related-articles__meta .tag.status-in_review,
+.pluto-related-articles__meta .tag.status-scheduled {
+  background: #fff5e3;
+  border-color: #e8c887;
+  color: #b9872f;
+}
+
+.pluto-related-articles__meta .tag.status-rejected,
+.pluto-related-articles__meta .tag.status-archived {
+  background: #fff0f1;
+  border-color: #f1aab2;
+  color: #d64b5b;
+}
+
+.pluto-related-articles__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #91a6bd;
+  padding: 1.5rem;
+  border: 1px dashed #d5e7f7;
+  border-radius: 14px;
+}
+
+.pluto-related-articles__pager {
+  margin-top: 0.85rem;
+}
+
+/* Toggle polish */
+.fi-panel-admin .fi-fo-toggle {
+  gap: 0.75rem !important;
+}
+.fi-panel-admin .fi-fo-toggle .fi-fo-field-wrp-label {
+  font-weight: 700 !important;
+}
+
+@media (max-width: 900px) {
+  .pluto-related-articles__grid {
+    grid-template-columns: 1fr;
+  }
+  .pluto-related-articles__author {
+    margin-right: 0;
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Jalali date picker                                                  */
+/* ------------------------------------------------------------------ */
+.pluto-jalali-picker {
+  position: relative;
+  width: 100%;
+}
+.pluto-jalali-trigger-row {
+  margin-top: 0.45rem;
+}
+.pluto-jalali-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid #cfe3f5;
+  background: #f4faff;
+  color: #1a5f8f;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.pluto-jalali-popover {
+  position: absolute;
+  z-index: 80;
+  inset-inline-start: 0;
+  top: calc(100% + 0.35rem);
+  width: min(100%, 20rem);
+  background: #fff;
+  border: 1px solid #d5e7f7;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(35, 84, 130, 0.16);
+  padding: 0.75rem;
+}
+.pluto-jalali-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  color: #17365d;
+}
+.pluto-jalali-popover__head button {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  border: 1px solid #d7e6f4;
+  background: #fff;
+  cursor: pointer;
+}
+.pluto-jalali-popover__weekdays,
+.pluto-jalali-popover__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+  text-align: center;
+}
+.pluto-jalali-popover__weekdays span {
+  font-size: 0.72rem;
+  color: #8ca1b8;
+  padding: 0.2rem 0;
+}
+.pluto-jalali-day {
+  height: 2rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: #17365d;
+  cursor: pointer;
+}
+.pluto-jalali-day.is-empty {
+  visibility: hidden;
+}
+.pluto-jalali-day.is-selected,
+.pluto-jalali-day:hover:not(.is-empty) {
+  background: #168de0;
+  color: #fff;
+}
+.pluto-jalali-popover__time {
+  display: flex;
+  gap: 0.45rem;
+  align-items: end;
+  margin-top: 0.65rem;
+}
+.pluto-jalali-popover__time label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: #5d7a97;
+  flex: 1;
+}
+.pluto-jalali-popover__time input {
+  border: 1px solid #d7e6f4;
+  border-radius: 0.55rem;
+  padding: 0.35rem 0.45rem;
+  width: 100%;
+}
+.pluto-jalali-apply {
+  border: 0;
+  background: #12345e;
+  color: #fff;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+.pluto-jalali-popover__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+}
+.pluto-jalali-popover__footer button {
+  border: 0;
+  background: transparent;
+  color: #5d7a97;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* WordPress-like media library                                        */
+/* ------------------------------------------------------------------ */
+.pluto-media-library {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.pluto-media-library__aside {
+  background: #fff;
+  border: 1px solid var(--pluto-line);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: var(--pluto-shadow);
+}
+.pluto-media-library__aside-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--pluto-ink);
+}
+.pluto-media-library__aside-head p {
+  margin: 0.25rem 0 0.85rem;
+  color: var(--pluto-muted);
+  font-size: 0.78rem;
+}
+.pluto-media-library__label {
+  display: block;
+  font-size: 0.75rem;
+  color: #5d7a97;
+  margin-bottom: 0.3rem;
+}
+.pluto-media-library__select {
+  width: 100%;
+  border: 1px solid #d7e6f4;
+  border-radius: 0.7rem;
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.85rem;
+  background: #fff;
+}
+.pluto-media-library__folders {
+  display: grid;
+  gap: 0.35rem;
+}
+.pluto-media-library__folder {
+  text-align: right;
+  border: 1px solid transparent;
+  background: #f5f9fd;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  color: #355574;
+  cursor: pointer;
+}
+.pluto-media-library__folder.is-active {
+  background: #e7f4ff;
+  border-color: #9ecff3;
+  color: #0f5f98;
+  font-weight: 700;
+}
+.pluto-media-library__main {
+  background: #fff;
+  border: 1px solid var(--pluto-line);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: var(--pluto-shadow);
+}
+.pluto-media-library__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+.pluto-media-library__search {
+  flex: 1;
+  min-width: 14rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #d7e6f4;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  background: #fff;
+}
+.pluto-media-library__search input {
+  border: 0;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif;
+}
+.pluto-media-library__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.pluto-media-library__chips button,
+.pluto-media-library__actions button {
+  border: 1px solid #d7e6f4;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  color: #5d7a97;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+.pluto-media-library__chips button.is-active,
+.pluto-media-library__actions button.is-active {
+  background: #12345e;
+  border-color: #12345e;
+  color: #fff;
+}
+.pluto-media-library__actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin-right: auto;
+}
+.pluto-media-library__upload {
+  display: inline-flex;
+  align-items: center;
+  background: #168de0;
+  color: #fff !important;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.pluto-media-library__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+}
+.pluto-media-library__list {
+  display: grid;
+  gap: 0.55rem;
+}
+.pluto-media-library__list .pluto-media-card {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  display: grid;
+  align-items: center;
+}
+.pluto-media-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #dceaf6;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fbfdff;
+  transition: .2s;
+}
+.pluto-media-card:hover {
+  border-color: #8fc9ef;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(57, 112, 160, 0.12);
+}
+.pluto-media-card__preview {
+  aspect-ratio: 1;
+  background: #eef5fb;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pluto-media-library__list .pluto-media-card__preview {
+  aspect-ratio: auto;
+  height: 4.5rem;
+}
+.pluto-media-card__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pluto-media-card__file {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #4d7194;
+  letter-spacing: 0.04em;
+}
+.pluto-media-card__body {
+  padding: 0.55rem 0.65rem 0.7rem;
+}
+.pluto-media-card__body strong {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 0.2rem;
+  color: var(--pluto-ink);
+}
+.pluto-media-card__body small {
+  display: block;
+  color: #849ab4;
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+.pluto-media-card__folder {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.66rem;
+  background: #e8f8fb;
+  color: #1593a7;
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+}
+.pluto-media-library__empty,
+.pluto-media-library__empty-side {
+  color: #91a6bd;
+  text-align: center;
+  padding: 1.4rem 0.8rem;
+  border: 1px dashed #d5e7f7;
+  border-radius: 12px;
+}
+.pluto-media-library__empty {
+  grid-column: 1 / -1;
+}
+.pluto-media-library__pager {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 980px) {
+  .pluto-media-library {
+    grid-template-columns: 1fr;
+  }
+}

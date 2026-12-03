@@ -24,7 +24,7 @@ class SubmissionsRelationManager extends RelationManager
     {
         return $schema->components([
             TextEntry::make('id')->label('شناسه'),
-            TextEntry::make('created_at')->label('زمان')->dateTime('Y-m-d H:i'),
+            TextEntry::make('created_at')->label('زمان')->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
             TextEntry::make('user.name')->label('کاربر')->placeholder('-'),
             TextEntry::make('payload_json')
                 ->label('داده')
@@ -38,7 +38,7 @@ class SubmissionsRelationManager extends RelationManager
         return $table
             ->columns([
                 TextColumn::make('id')->label('شناسه')->sortable(),
-                TextColumn::make('created_at')->label('زمان')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('created_at')->label('زمان')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
                 TextColumn::make('user.name')->label('کاربر')->placeholder('-'),
                 TextColumn::make('ip')->label('IP')->toggleable(),
             ])

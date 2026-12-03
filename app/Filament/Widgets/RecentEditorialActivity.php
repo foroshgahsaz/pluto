@@ -28,7 +28,7 @@ class RecentEditorialActivity extends TableWidget
         return $table
             ->query($this->activityQuery())
             ->columns([
-                TextColumn::make('created_at')->label('زمان')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('created_at')->label('زمان')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
                 TextColumn::make('description')->label('رویداد'),
                 TextColumn::make('causer.name')->label('کاربر')->placeholder('سیستم'),
                 TextColumn::make('properties.site_id')->label('سایت')->placeholder('—'),
