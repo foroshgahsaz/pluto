@@ -56,7 +56,7 @@ class ActivityLogResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('created_at')->label('زمان')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('created_at')->label('زمان')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
                 TextColumn::make('log_name')->label('دسته')->badge(),
                 TextColumn::make('description')->label('رویداد')->searchable(),
                 TextColumn::make('causer.name')->label('کاربر')->placeholder('سیستم'),

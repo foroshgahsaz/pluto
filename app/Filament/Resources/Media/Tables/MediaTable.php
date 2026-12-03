@@ -30,7 +30,7 @@ class MediaTable
                 TextColumn::make('visibility')->label('دسترسی')->badge(),
                 TextColumn::make('mime_type')->label('نوع')->toggleable(),
                 TextColumn::make('size')->label('حجم')->formatStateUsing(fn ($state) => number_format(((int) $state) / 1024, 1).' KB'),
-                TextColumn::make('created_at')->label('تاریخ')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('created_at')->label('تاریخ')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
             ])
             ->filters([
                 SelectFilter::make('site_id')->label('سایت')->relationship('site', 'name'),

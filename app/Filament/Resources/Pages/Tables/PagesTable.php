@@ -21,7 +21,7 @@ class PagesTable
                     ->label('وضعیت')
                     ->formatStateUsing(fn ($state) => $state instanceof PageStatus ? $state->label() : (string) $state)
                     ->badge(),
-                TextColumn::make('updated_at')->label('به‌روزرسانی')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('updated_at')->label('به‌روزرسانی')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
             ])
             ->filters([
                 SelectFilter::make('site_id')->label('سایت')->relationship('site', 'name'),

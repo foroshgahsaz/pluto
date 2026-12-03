@@ -77,6 +77,7 @@ class AdminPanelProvider extends PanelProvider
             PanelsRenderHook::HEAD_END,
             fn (): string => Blade::render(
                 '<link rel="stylesheet" href="{{ asset(\'css/pluto-dashboard.css\') }}?v={{ @filemtime(public_path(\'css/pluto-dashboard.css\')) ?: 1 }}">'
+                .'<script defer src="{{ asset(\'js/pluto-jalali-picker.js\') }}?v={{ @filemtime(public_path(\'js/pluto-jalali-picker.js\')) ?: 1 }}"></script>'
             ),
         );
     }

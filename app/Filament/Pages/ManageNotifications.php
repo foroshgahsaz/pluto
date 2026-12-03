@@ -66,7 +66,7 @@ class ManageNotifications extends Page implements HasTable
             ->columns([
                 TextColumn::make('created_at')
                     ->label('زمان')
-                    ->dateTime('Y-m-d H:i')
+                    ->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter())
                     ->sortable(),
                 TextColumn::make('data.title')
                     ->label('عنوان')

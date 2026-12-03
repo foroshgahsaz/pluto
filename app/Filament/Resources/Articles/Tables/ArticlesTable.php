@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\Articles\Tables;
 
 use App\Enums\ArticleStatus;
+use App\Models\Author;
+use App\Support\PersianDate;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -18,14 +20,25 @@ class ArticlesTable
                 TextColumn::make('title')->label('عنوان')->searchable()->limit(40),
                 TextColumn::make('site.name')->label('سایت')->sortable(),
                 TextColumn::make('category.name')->label('دسته'),
+                TextColumn::make('author.display_name')->label('نویسنده')->toggleable(),
                 TextColumn::make('status')
                     ->label('وضعیت')
                     ->badge()
                     ->formatStateUsing(fn (ArticleStatus|string $state): string => $state instanceof ArticleStatus ? $state->label() : ArticleStatus::from($state)->label()),
                 IconColumn::make('is_featured')->label('ویژه')->boolean(),
                 IconColumn::make('is_selected')->label('منتخب')->boolean(),
-                TextColumn::make('published_at')->label('انتشار')->dateTime('Y-m-d H:i')->sortable(),
-                TextColumn::make('scheduled_for')->label('زمان‌بندی')->dateTime('Y-m-d H:i')->toggleable(),
+                TextColumn::make('updated_at')
+                    ->label('آخرین ویرایش')
+                    ->sortable()
+                    ->formatStateUsing(fn ($state): string => PersianDate::format($state, 'Y/m/d H:i')),
+                TextColumn::make('published_at')
+                    ->label('انتشار')
+                    ->sortable()
+                    ->formatStateUsing(fn ($state): string => PersianDate::format($state, 'Y/m/d H:i')),
+                TextColumn::make('scheduled_for')
+                    ->label('زمان‌بندی')
+                    ->toggleable()
+                    ->formatStateUsing(fn ($state): string => PersianDate::format($state, 'Y/m/d H:i')),
             ])
             ->filters([
                 SelectFilter::make('status')
@@ -36,6 +49,14 @@ class ArticlesTable
                 SelectFilter::make('site_id')
                     ->label('سایت')
                     ->relationship('site', 'name'),
+                SelectFilter::make('author_id')
+                    ->label('نویسنده')
+                    ->options(fn (): array => Author::query()
+                        ->withoutGlobalScopes()
+                        ->orderBy('display_name')
+                        ->pluck('display_name', 'id')
+                        ->all())
+                    ->searchable(),
             ])
             ->recordActions([
                 EditAction::make(),

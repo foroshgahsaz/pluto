@@ -9,7 +9,7 @@ use App\Support\Tenancy\AuthorizedSiteOptions;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
-use Filament\Forms\Components\DateTimePicker;
+use App\Forms\Components\JalaliDateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\RichEditor;
@@ -114,6 +114,35 @@ class ArticleForm
                     ->label('متن خبر')
                     ->placeholder('متن کامل خبر را اینجا بنویسید...')
                     ->columnSpanFull()
+                    ->fileAttachmentsDisk('public')
+                    ->fileAttachmentsDirectory('editor-uploads')
+                    ->fileAttachmentsVisibility('public')
+                    ->toolbarButtons([
+                        'attachFiles',
+                        'blockquote',
+                        'bold',
+                        'bulletList',
+                        'codeBlock',
+                        'h1',
+                        'h2',
+                        'h3',
+                        'h4',
+                        'highlight',
+                        'italic',
+                        'lead',
+                        'link',
+                        'orderedList',
+                        'redo',
+                        'small',
+                        'strike',
+                        'textColor',
+                        'underline',
+                        'undo',
+                        'alignStart',
+                        'alignCenter',
+                        'alignEnd',
+                        'alignJustify',
+                    ])
                     ->extraAttributes(['class' => 'pluto-article-body-editor']),
             ])
             ->columns(['default' => 1, 'lg' => 1])
@@ -286,10 +315,8 @@ class ArticleForm
                     ->helperText('نمایش در فهرست منتخب سردبیر')
                     ->inline(false),
 
-                DateTimePicker::make('scheduled_for')
-                    ->label('زمان‌بندی انتشار')
-                    ->seconds(false)
-                    ->native(false),
+                JalaliDateTimePicker::make('scheduled_for')
+                    ->label('زمان‌بندی انتشار'),
 
                 TextInput::make('meta_title')
                     ->label('عنوان سئو')

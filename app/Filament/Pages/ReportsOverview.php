@@ -11,7 +11,7 @@ use App\Filament\Widgets\Reports\TopCategoriesChart;
 use App\Models\Site;
 use App\Models\User;
 use BackedEnum;
-use Filament\Forms\Components\DatePicker;
+use App\Forms\Components\JalaliDateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Pages\Dashboard\Actions\FilterAction;
 use Filament\Pages\Dashboard\Concerns\HasFiltersAction;
@@ -71,10 +71,12 @@ class ReportsOverview extends Page
                         ->options(fn () => $this->filterableSites()->pluck('name', 'id'))
                         ->placeholder('همه سایت‌های مجاز')
                         ->searchable(),
-                    DatePicker::make('from')
-                        ->label('از تاریخ'),
-                    DatePicker::make('to')
-                        ->label('تا تاریخ'),
+                    JalaliDateTimePicker::make('from')
+                        ->label('از تاریخ')
+                        ->dateOnly(),
+                    JalaliDateTimePicker::make('to')
+                        ->label('تا تاریخ')
+                        ->dateOnly(),
                 ]),
         ];
     }

@@ -12,7 +12,7 @@ use App\Services\Editorial\SyncArticleKeywords;
 use App\Services\Editorial\TransitionArticleStatus;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Forms\Components\DateTimePicker;
+use App\Forms\Components\JalaliDateTimePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
@@ -135,10 +135,13 @@ class EditArticle extends EditRecord
                 ->label('زمان‌بندی انتشار')
                 ->visible(fn () => $article->status === ArticleStatus::Approved && $user?->can('schedule', $article))
                 ->form([
-                    DateTimePicker::make('scheduled_for')->label('زمان انتشار')->required()->seconds(false)->minDate(now()->addMinute()),
+                    JalaliDateTimePicker::make('scheduled_for')->label('زمان انتشار')->required(),
                 ])
                 ->action(function (array $data) use ($transitions, $article): void {
-                    $transitions->schedule(auth()->user(), $article, new \DateTimeImmutable($data['scheduled_for']));
+                    $when = $data['scheduled_for'] instanceof \DateTimeInterface
+                        ? \DateTimeImmutable::createFromInterface($data['scheduled_for'])
+                        : new \DateTimeImmutable((string) $data['scheduled_for']);
+                    $transitions->schedule(auth()->user(), $article, $when);
                     $this->refreshFormData(['status', 'scheduled_for']);
                     Notification::make()->title('انتشار زمان‌بندی شد')->success()->send();
                 }),

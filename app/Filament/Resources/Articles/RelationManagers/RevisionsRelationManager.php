@@ -19,7 +19,7 @@ class RevisionsRelationManager extends RelationManager
                 TextColumn::make('version')->label('نسخه'),
                 TextColumn::make('user.name')->label('کاربر'),
                 TextColumn::make('note')->label('یادداشت')->limit(40),
-                TextColumn::make('created_at')->label('زمان')->dateTime('Y-m-d H:i'),
+                TextColumn::make('created_at')->label('زمان')->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
             ])
             ->defaultSort('version', 'desc')
             ->paginated([10, 25]);

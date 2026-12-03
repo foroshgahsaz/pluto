@@ -17,7 +17,7 @@ class SitesTable
                 TextColumn::make('slug')->label('اسلاگ')->searchable(),
                 TextColumn::make('type')->label('نوع')->badge(),
                 IconColumn::make('is_active')->label('فعال')->boolean(),
-                TextColumn::make('updated_at')->label('به‌روزرسانی')->dateTime('Y-m-d H:i')->sortable(),
+                TextColumn::make('updated_at')->label('به‌روزرسانی')->sortable()->formatStateUsing(\App\Filament\Support\JalaliColumn::formatter()),
             ])
             ->recordActions([
                 EditAction::make(),
