@@ -4,23 +4,28 @@ namespace App\Policies;
 
 use App\Models\Site;
 use App\Models\User;
+use App\Support\Access\SitePermission;
 
 class SitePolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->can('sites.view') || $user->isGlobalOperator();
+        return SitePermission::onAnySite($user, 'sites.view');
     }
 
     public function view(User $user, Site $site): bool
     {
-        return ($user->can('sites.view') || $user->isGlobalOperator())
-            && $user->belongsToSite($site->id);
+        return $user->belongsToSite($site->id)
+            && (
+                $user->isGlobalOperator()
+                || $user->hasSitePermission('sites.view', $site->id)
+            );
     }
 
     public function create(User $user): bool
     {
-        return $user->isGlobalOperator() || $user->can('sites.create');
+        return $user->isGlobalOperator()
+            || SitePermission::onAnySite($user, 'sites.create');
     }
 
     public function update(User $user, Site $site): bool
@@ -29,12 +34,17 @@ class SitePolicy
             return true;
         }
 
-        return $user->can('sites.update') && $user->belongsToSite($site->id);
+        return $user->belongsToSite($site->id)
+            && $user->hasSitePermission('sites.update', $site->id);
     }
 
     public function delete(User $user, Site $site): bool
     {
-        return $user->isGlobalOperator()
-            || ($user->can('sites.delete') && $user->belongsToSite($site->id));
+        if ($user->isGlobalOperator()) {
+            return true;
+        }
+
+        return $user->belongsToSite($site->id)
+            && $user->hasSitePermission('sites.delete', $site->id);
     }
 }
