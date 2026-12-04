@@ -6,6 +6,7 @@ use App\Enums\SyndicationPlatform;
 use App\Support\Tenancy\BelongsToSite;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SiteSyndicationChannel extends Model
@@ -38,5 +39,10 @@ class SiteSyndicationChannel extends Model
     public function logs(): HasMany
     {
         return $this->hasMany(ArticleSyndicationLog::class);
+    }
+
+    public function articles(): BelongsToMany
+    {
+        return $this->belongsToMany(Article::class, 'article_syndication_channels')->withTimestamps();
     }
 }
