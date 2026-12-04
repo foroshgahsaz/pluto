@@ -160,6 +160,8 @@ class TransitionArticleStatus
                 ArticleStatus::Published,
             );
 
+            app(SyncArticleFormatTags::class)->handle($published);
+
             return $published;
         });
     }
@@ -215,6 +217,10 @@ class TransitionArticleStatus
 
             $fresh = $locked->fresh(['creator', 'site']);
             $this->notifications->notifyArticleTransition($actor, $fresh, $from, $to);
+
+            if ($to === ArticleStatus::Published) {
+                app(SyncArticleFormatTags::class)->handle($fresh);
+            }
 
             return $fresh;
         });

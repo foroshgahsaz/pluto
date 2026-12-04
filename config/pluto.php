@@ -49,6 +49,7 @@ return [
     'media' => [
         'max_image_kb' => (int) env('MEDIA_MAX_IMAGE_KB', 5120),
         'max_document_kb' => (int) env('MEDIA_MAX_DOCUMENT_KB', 20480),
+        'max_video_kb' => (int) env('MEDIA_MAX_VIDEO_KB', 102400),
         'allowed_image_mimes' => [
             'image/jpeg',
             'image/png',
@@ -62,6 +63,11 @@ return [
             'application/vnd.ms-excel',
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'text/plain',
+        ],
+        'allowed_video_mimes' => [
+            'video/mp4',
+            'video/webm',
+            'video/quicktime',
         ],
         'blocked_extensions' => [
             'php', 'phtml', 'phar', 'exe', 'sh', 'bat', 'cmd', 'com', 'js', 'html', 'htm', 'shtml', 'cgi', 'pl',

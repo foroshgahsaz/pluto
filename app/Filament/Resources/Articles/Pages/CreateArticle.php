@@ -8,6 +8,7 @@ use App\Filament\Resources\Articles\ArticleResource;
 use App\Models\Article;
 use App\Services\Editorial\ArticleRevisionRecorder;
 use App\Services\Editorial\StoreArticleFeaturedImage;
+use App\Services\Editorial\SyncArticleGallery;
 use App\Services\Editorial\SyncArticleKeywords;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -33,7 +34,7 @@ class CreateArticle extends CreateRecord
         $data['created_by'] = auth()->id();
         $data['updated_by'] = auth()->id();
 
-        unset($data['featured_image'], $data['keyword_list']);
+        unset($data['featured_image'], $data['keyword_list'], $data['gallery_media_ids']);
 
         return $data;
     }
@@ -41,11 +42,14 @@ class CreateArticle extends CreateRecord
     protected function handleRecordCreation(array $data): Model
     {
         $featuredImage = $this->form->getState()['featured_image'] ?? null;
-        $keywords = $this->form->getState()['keyword_list'] ?? $this->keyword_list;
+        $state = $this->form->getState();
+        $keywords = $state['keyword_list'] ?? $this->keyword_list;
+        $galleryIds = $state['gallery_media_ids'] ?? [];
 
         /** @var Article $article */
         $article = parent::handleRecordCreation($data);
 
+        app(SyncArticleGallery::class)->handle($article, is_array($galleryIds) ? $galleryIds : []);
         app(SyncArticleKeywords::class)->handle($article, is_array($keywords) ? $keywords : []);
         app(StoreArticleFeaturedImage::class)->handle($article, is_string($featuredImage) ? $featuredImage : null, auth()->user());
         app(ArticleRevisionRecorder::class)->record($article, auth()->user(), 'ایجاد خبر');

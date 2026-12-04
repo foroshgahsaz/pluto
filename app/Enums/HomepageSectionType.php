@@ -9,6 +9,8 @@ enum HomepageSectionType: string
     case Selected = 'selected';
     case Category = 'category';
     case Custom = 'custom';
+    case PhotoLatest = 'photo_latest';
+    case VideoLatest = 'video_latest';
 
     public function label(): string
     {
@@ -17,6 +19,8 @@ enum HomepageSectionType: string
             self::Featured => 'اخبار ویژه',
             self::Selected => 'اخبار منتخب',
             self::Category => 'اخبار یک دسته',
+            self::PhotoLatest => 'آخرین اخبار تصویری',
+            self::VideoLatest => 'آخرین اخبار ویدیویی',
             self::Custom => 'سفارشی',
         };
     }

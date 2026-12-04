@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\ArticleFormat;
 use App\Enums\ArticleStatus;
+use App\Services\Editorial\ArticleShortLinkService;
 use App\Support\Tenancy\BelongsToSite;
 use Database\Factories\ArticleFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -27,6 +29,14 @@ class Article extends Model
         'updated_by',
         'published_by',
         'featured_media_id',
+        'video_media_id',
+        'format',
+        'short_code',
+        'photographer',
+        'gallery_caption',
+        'video_embed_url',
+        'video_duration_seconds',
+        'show_combined_media_badge',
         'title',
         'slug',
         'summary',
@@ -48,7 +58,10 @@ class Article extends Model
     protected function casts(): array
     {
         return [
+            'format' => ArticleFormat::class,
             'status' => ArticleStatus::class,
+            'show_combined_media_badge' => 'boolean',
+            'video_duration_seconds' => 'integer',
             'is_featured' => 'boolean',
             'is_selected' => 'boolean',
             'scheduled_for' => 'datetime',
@@ -87,6 +100,45 @@ class Article extends Model
     public function featuredMedia(): BelongsTo
     {
         return $this->belongsTo(Media::class, 'featured_media_id');
+    }
+
+    public function videoMedia(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'video_media_id');
+    }
+
+    public function site(): BelongsTo
+    {
+        return $this->belongsTo(Site::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Article $article): void {
+            if (blank($article->short_code) && $article->site_id) {
+                $article->short_code = app(ArticleShortLinkService::class)
+                    ->generateForSite((int) $article->site_id);
+            }
+
+            if (blank($article->format)) {
+                $article->format = ArticleFormat::Text;
+            }
+        });
+    }
+
+    public function shortLinkUrl(): ?string
+    {
+        return app(ArticleShortLinkService::class)->publicShortUrl($this);
+    }
+
+    public function displayTitle(): string
+    {
+        $title = $this->title;
+        if ($this->show_combined_media_badge && $this->format === ArticleFormat::Mixed) {
+            return trim($title.' + عکس و فیلم');
+        }
+
+        return $title;
     }
 
     public function tags(): BelongsToMany

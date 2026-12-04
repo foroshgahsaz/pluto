@@ -8,6 +8,7 @@ use App\Filament\Resources\Articles\ArticleResource;
 use App\Models\Article;
 use App\Services\Editorial\ArticleRevisionRecorder;
 use App\Services\Editorial\StoreArticleFeaturedImage;
+use App\Services\Editorial\SyncArticleGallery;
 use App\Services\Editorial\SyncArticleKeywords;
 use App\Services\Editorial\TransitionArticleStatus;
 use Filament\Actions\Action;
@@ -34,6 +35,7 @@ class EditArticle extends EditRecord
         /** @var Article $record */
         $record = $this->getRecord();
         $data['keyword_list'] = $record->keywords()->pluck('keyword')->all();
+        $data['gallery_media_ids'] = $record->attachments()->orderBy('sort_order')->pluck('media_id')->all();
 
         return $data;
     }
@@ -43,7 +45,7 @@ class EditArticle extends EditRecord
         $data['site_id'] = $this->getRecord()->site_id;
         $data = $this->guardSiteId($data, 'articles.update', sanitizeBody: true);
         $data['updated_by'] = auth()->id();
-        unset($data['featured_image'], $data['keyword_list'], $data['status']);
+        unset($data['featured_image'], $data['keyword_list'], $data['status'], $data['gallery_media_ids']);
 
         return $data;
     }
@@ -52,10 +54,13 @@ class EditArticle extends EditRecord
     {
         /** @var Article $record */
         $featuredImage = $this->form->getState()['featured_image'] ?? null;
-        $keywords = $this->form->getState()['keyword_list'] ?? [];
+        $state = $this->form->getState();
+        $keywords = $state['keyword_list'] ?? [];
+        $galleryIds = $state['gallery_media_ids'] ?? [];
 
         $record = parent::handleRecordUpdate($record, $data);
 
+        app(SyncArticleGallery::class)->handle($record, is_array($galleryIds) ? $galleryIds : []);
         app(SyncArticleKeywords::class)->handle($record, is_array($keywords) ? $keywords : []);
         app(StoreArticleFeaturedImage::class)->handle($record, is_string($featuredImage) ? $featuredImage : null, auth()->user());
         app(ArticleRevisionRecorder::class)->record($record, auth()->user(), 'ویرایش خبر');

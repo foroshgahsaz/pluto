@@ -1,9 +1,9 @@
 @extends('public.layout')
 
-@section('title', 'آرشیو اخبار — '.$branding['title'])
+@section('title', ($pageTitle ?? 'آرشیو اخبار').' — '.$branding['title'])
 
 @section('content')
-    <h1 class="page-title">آرشیو اخبار</h1>
+    <h1 class="page-title">{{ $pageTitle ?? 'آرشیو اخبار' }}</h1>
     <div class="story-list">
         @forelse ($articles as $article)
             <a class="story" href="{{ route('public.article', [$site, $article->slug]) }}">

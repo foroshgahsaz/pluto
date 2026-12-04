@@ -105,6 +105,7 @@ class MediaUploadService
         $allowed = array_merge(
             config('pluto.media.allowed_image_mimes', []),
             config('pluto.media.allowed_document_mimes', []),
+            config('pluto.media.allowed_video_mimes', []),
         );
 
         if (! is_string($mime) || ! in_array($mime, $allowed, true)) {
@@ -114,9 +115,11 @@ class MediaUploadService
         }
 
         $sizeKb = (int) ceil($file->getSize() / 1024);
-        $maxKb = str_starts_with($mime, 'image/')
-            ? (int) config('pluto.media.max_image_kb', 5120)
-            : (int) config('pluto.media.max_document_kb', 20480);
+        $maxKb = match (true) {
+            str_starts_with($mime, 'image/') => (int) config('pluto.media.max_image_kb', 5120),
+            str_starts_with($mime, 'video/') => (int) config('pluto.media.max_video_kb', 102400),
+            default => (int) config('pluto.media.max_document_kb', 20480),
+        };
 
         if ($sizeKb > $maxKb) {
             throw ValidationException::withMessages([
