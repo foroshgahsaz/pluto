@@ -185,7 +185,7 @@
 
     <footer class="site-footer">
         <div class="shell">
-            © {{ now()->format('Y') }} {{ $branding['title'] ?? $site->name }} — سامانه خبری پلوتون
+            © @jalali(now(), 'Y') {{ $branding['title'] ?? $site->name }} — سامانه خبری پلوتون
         </div>
     </footer>
 </body>

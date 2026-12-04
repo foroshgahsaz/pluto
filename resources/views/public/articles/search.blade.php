@@ -17,7 +17,7 @@
                             <p>{{ \Illuminate\Support\Str::limit($article->summary, 160) }}</p>
                         @endif
                     </div>
-                    <div class="meta">{{ optional($article->published_at)->format('Y/m/d') }}</div>
+                    <div class="meta">@jalali($article->published_at, 'Y/m/d')</div>
                 </a>
             @empty
                 <p class="meta">نتیجه‌ای پیدا نشد.</p>
