@@ -71,4 +71,9 @@ return [
         'malware_scanner' => env('MALWARE_SCANNER', 'null'),
         'clamav_binary' => env('CLAMAV_BINARY', 'clamscan'),
     ],
+
+    'editorial' => [
+        'edit_lock_ttl_minutes' => (int) env('EDIT_LOCK_TTL_MINUTES', 15),
+        'syndicate_on_publish' => (bool) env('SYNDICATE_ON_PUBLISH', true),
+    ],
 ];

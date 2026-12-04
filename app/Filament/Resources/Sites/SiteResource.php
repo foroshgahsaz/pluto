@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Sites;
 use App\Filament\Resources\Sites\Pages\CreateSite;
 use App\Filament\Resources\Sites\Pages\EditSite;
 use App\Filament\Resources\Sites\Pages\ListSites;
+use App\Filament\Resources\Sites\RelationManagers\SyndicationChannelsRelationManager;
 use App\Filament\Resources\Sites\Schemas\SiteForm;
 use App\Filament\Resources\Sites\Tables\SitesTable;
 use App\Models\Site;
@@ -40,6 +41,13 @@ class SiteResource extends Resource
     public static function table(Table $table): Table
     {
         return SitesTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            SyndicationChannelsRelationManager::class,
+        ];
     }
 
     public static function getPages(): array
