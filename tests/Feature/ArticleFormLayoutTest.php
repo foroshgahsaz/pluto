@@ -41,6 +41,11 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('Flex::make', $source);
         $this->assertStringContainsString('->grow()', $source);
         $this->assertStringNotContainsString('Grid::make', $source);
+        $this->assertStringContainsString("Select::make('category_id')", $source);
+        $this->assertMatchesRegularExpression(
+            "/Select::make\('category_id'\)[\s\S]*?->native\(false\)/",
+            $source
+        );
     }
 
     public function test_edit_article_page_renders_redesigned_sections(): void
@@ -86,5 +91,9 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('flex: 0 0 340px', $css);
         $this->assertStringContainsString('position: sticky', $css);
         $this->assertStringContainsString('writing-mode: horizontal-tb', $css);
+        $this->assertStringContainsString('.fi-select-input-ctn > .fi-dropdown-panel', $css);
+        $this->assertStringContainsString('pluto-article-body-editor .fi-fo-rich-editor-toolbar', $css);
+        $this->assertStringContainsString('.pluto-article-card--publish .fi-toggle', $css);
+        $this->assertStringNotContainsString('position: absolute !important', $css);
     }
 }
