@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Sites\RelationManagers;
 
 use App\Enums\SyndicationPlatform;
+use App\Filament\Support\JalaliColumn;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -15,7 +16,6 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Validation\Rules\Unique;
-use App\Filament\Support\JalaliColumn;
 
 class SyndicationChannelsRelationManager extends RelationManager
 {

@@ -1784,3 +1784,102 @@
   color: #8aa0b8;
   margin-top: 0.35rem;
 }
+
+/* Reports overview (/admin/reports-overview) */
+.pluto-reports-page .fi-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.pluto-reports-intro {
+  margin-bottom: 0.35rem;
+}
+.pluto-reports-intro__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  border: 1px solid #c4e5f8;
+  border-radius: 18px;
+  background: linear-gradient(100deg, #e8f7fd, #ffffff 58%, #f3fbff);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--pluto-shadow);
+}
+.pluto-reports-intro__card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--pluto-ink);
+}
+.pluto-reports-intro__card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.9;
+  color: var(--pluto-muted);
+  max-width: 52rem;
+}
+.pluto-reports-intro__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.pluto-reports-intro__chips span {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid #b7e2f2;
+  background: #f7fdff;
+  color: #167a96;
+}
+.pluto-reports-page .fi-wi-widget {
+  height: 100%;
+}
+.pluto-reports-page .fi-wi-widget > .fi-section,
+.pluto-reports-page .fi-wi-chart > .fi-section {
+  height: 100%;
+  border-radius: 16px !important;
+  border-color: #e3edf8 !important;
+  box-shadow: var(--pluto-shadow) !important;
+}
+.pluto-reports-page .fi-wi-chart .fi-section-header-heading {
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+}
+.pluto-reports-page .fi-wi-chart-frame {
+  min-height: 0 !important;
+}
+.pluto-reports-page .fi-wi-chart-canvas-ctn {
+  height: 220px !important;
+  max-height: 220px !important;
+}
+.pluto-reports-page .fi-wi-stats-overview-stat {
+  border-radius: 14px !important;
+  border: 1px solid #e6eff8 !important;
+  background: linear-gradient(180deg, #fafcff 0%, #fff 100%) !important;
+  padding: 0.75rem 0.85rem !important;
+  min-height: 5.5rem;
+  box-shadow: none !important;
+}
+.pluto-reports-page .fi-wi-stats-overview-stat-value {
+  font-size: 1.35rem !important;
+}
+.pluto-reports-page .fi-wi-stats-overview-stat-label {
+  font-size: 0.78rem !important;
+  color: #6b849f !important;
+}
+.pluto-reports-page .fi-wi-table .fi-ta-ctn {
+  border-radius: 14px;
+  border-color: #e6eff8;
+  max-height: 320px;
+  overflow: auto;
+}
+.pluto-reports-page .fi-header-widgets {
+  gap: 0.75rem !important;
+}
+@media (max-width: 640px) {
+  .pluto-reports-page .fi-wi-chart-canvas-ctn {
+    height: 190px !important;
+    max-height: 190px !important;
+  }
+}

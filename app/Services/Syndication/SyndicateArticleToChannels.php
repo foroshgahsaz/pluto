@@ -13,6 +13,7 @@ class SyndicateArticleToChannels
 {
     public function __construct(
         protected MessengerClient $client,
+        protected ResolveSyndicationImage $images,
     ) {}
 
     public function handle(Article $article): void
@@ -44,17 +45,21 @@ class SyndicateArticleToChannels
             $url,
         ])));
 
+        $image = $this->images->forArticle($article);
+
         foreach ($channels as $channel) {
             if ($this->alreadySent($article->id, $channel->id)) {
                 continue;
             }
 
             try {
-                $result = $this->client->sendMessage(
+                $result = $this->client->sendArticle(
                     $channel->platform,
                     (string) $channel->bot_token,
                     (string) $channel->chat_id,
                     $text,
+                    photoUrl: $image['url'],
+                    photoPath: $image['path'],
                 );
 
                 ArticleSyndicationLog::query()->create([

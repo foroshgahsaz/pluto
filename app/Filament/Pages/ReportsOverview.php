@@ -25,6 +25,11 @@ class ReportsOverview extends Page
 {
     use HasFiltersAction;
 
+    /** @var array<string, mixed> */
+    protected array $extraBodyAttributes = [
+        'class' => 'pluto-reports-page',
+    ];
+
     protected string $view = 'filament.pages.reports-overview';
 
     protected static ?string $navigationLabel = 'گزارش‌ها و آمار';
@@ -50,15 +55,18 @@ class ReportsOverview extends Page
         return [
             ReportStatsOverview::class,
             TopCategoriesChart::class,
-            ArticlesBySiteTable::class,
             PublishVolumeChart::class,
+            ArticlesBySiteTable::class,
             RecentEditorialActivity::class,
         ];
     }
 
     public function getHeaderWidgetsColumns(): int|array
     {
-        return 2;
+        return [
+            'default' => 1,
+            'lg' => 2,
+        ];
     }
 
     protected function getHeaderActions(): array
