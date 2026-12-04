@@ -11,6 +11,7 @@ class RecordPageView
     public function forArticle(Article $article): void
     {
         Article::query()->whereKey($article->id)->increment('view_count');
+        app(ArticleRealtimeStats::class)->incrementHourly($article);
         $this->incrementSiteDay((int) $article->site_id);
     }
 

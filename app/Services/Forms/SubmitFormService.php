@@ -5,6 +5,8 @@ namespace App\Services\Forms;
 use App\Enums\FormFieldType;
 use App\Models\Form;
 use App\Models\FormField;
+use App\Support\PersianDate;
+use Illuminate\Support\Collection;
 use App\Models\FormSubmission;
 use App\Models\User;
 use App\Services\Media\MediaUploadService;
@@ -33,6 +35,7 @@ class SubmitFormService
         }
 
         $fields = $form->fields()->get();
+        $payload = $this->normalizeJalaliDateFields($fields, $payload);
         $visible = $this->visibility->visibleFields($fields, $payload);
         $rules = $this->rulesBuilder->handle($fields, $payload);
 
@@ -103,5 +106,37 @@ class SubmitFormService
 
             return $submission->load('files');
         });
+    }
+
+    /**
+     * @param  Collection<int, FormField>  $fields
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    protected function normalizeJalaliDateFields(Collection $fields, array $payload): array
+    {
+        foreach ($fields as $field) {
+            if ($field->type !== FormFieldType::Date) {
+                continue;
+            }
+
+            $value = $payload[$field->name] ?? null;
+            if (! is_string($value) || trim($value) === '') {
+                continue;
+            }
+
+            $parsed = PersianDate::parseJalali($value);
+            if ($parsed === null) {
+                try {
+                    $parsed = \Illuminate\Support\Carbon::parse($value);
+                } catch (\Exception) {
+                    continue;
+                }
+            }
+
+            $payload[$field->name] = $parsed->toDateString();
+        }
+
+        return $payload;
     }
 }

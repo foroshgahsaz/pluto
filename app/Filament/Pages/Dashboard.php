@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Services\Dashboard\AdminDashboardService;
+use App\Services\Dashboard\RoleKpiService;
 use App\Support\PersianDate;
 use BackedEnum;
 use Filament\Pages\Dashboard as BaseDashboard;
@@ -93,6 +94,8 @@ class Dashboard extends BaseDashboard
             'activities' => $service->recentActivities($user),
             'latestNews' => $service->latestNews($user),
             'quickActions' => $service->quickActions($user),
+            'roleKpis' => app(RoleKpiService::class)->cardsFor($user),
+            'roleKpiLabel' => app(RoleKpiService::class)->roleLabel($user),
             'selectedNews' => $selected,
             'unreadNotifications' => $user->unreadNotifications()->count(),
             'sitesUrl' => \App\Filament\Resources\Sites\SiteResource::getUrl('index'),

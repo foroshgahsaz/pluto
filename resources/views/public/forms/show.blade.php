@@ -4,6 +4,8 @@
 
 @push('head')
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('css/pluto-jalali.css') }}?v={{ @filemtime(public_path('css/pluto-jalali.css')) ?: 1 }}">
+    <script defer src="{{ asset('js/pluto-jalali-picker.js') }}?v={{ @filemtime(public_path('js/pluto-jalali-picker.js')) ?: 1 }}"></script>
     <style>
         .form-panel {
             max-width: 720px;
@@ -124,7 +126,43 @@
                                 <input id="field-{{ $field->name }}" type="number" name="{{ $field->name }}" value="{{ old($field->name) }}" placeholder="{{ $field->placeholder }}" x-model="values['{{ $field->name }}']">
                                 @break
                             @case('date')
-                                <input id="field-{{ $field->name }}" type="date" name="{{ $field->name }}" value="{{ old($field->name) }}" x-model="values['{{ $field->name }}']">
+                                <div class="pluto-jalali-picker" x-data="plutoJalaliPicker(false)">
+                                    <input
+                                        id="field-{{ $field->name }}"
+                                        type="text"
+                                        name="{{ $field->name }}"
+                                        value="{{ old($field->name) }}"
+                                        x-model="values['{{ $field->name }}']"
+                                        x-ref="input"
+                                        dir="ltr"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        placeholder="1404/09/12"
+                                        class="pluto-jalali-input"
+                                    />
+                                    <div class="pluto-jalali-trigger-row">
+                                        <button type="button" class="pluto-jalali-trigger" x-on:click.prevent="toggle()">📅 تقویم شمسی</button>
+                                    </div>
+                                    <div class="pluto-jalali-popover" x-cloak x-show="open" x-on:click.outside="close()">
+                                        <div class="pluto-jalali-popover__head">
+                                            <button type="button" x-on:click.prevent="nextMonth()">‹</button>
+                                            <strong x-text="headerLabel()"></strong>
+                                            <button type="button" x-on:click.prevent="prevMonth()">›</button>
+                                        </div>
+                                        <div class="pluto-jalali-popover__weekdays">
+                                            <template x-for="day in weekdays" :key="'w-'+day"><span x-text="day"></span></template>
+                                        </div>
+                                        <div class="pluto-jalali-popover__grid">
+                                            <template x-for="(day, idx) in cells()" :key="'d-'+idx">
+                                                <button type="button" class="pluto-jalali-day" x-bind:class="{ 'is-empty': !day, 'is-selected': day === selectedJd }" x-bind:disabled="!day" x-on:click.prevent="pick(day)" x-text="label(day)"></button>
+                                            </template>
+                                        </div>
+                                        <div class="pluto-jalali-popover__footer">
+                                            <button type="button" x-on:click.prevent="clear()">پاک کردن</button>
+                                            <button type="button" x-on:click.prevent="close()">بستن</button>
+                                        </div>
+                                    </div>
+                                </div>
                                 @break
                             @case('select')
                                 <select id="field-{{ $field->name }}" name="{{ $field->name }}" x-model="values['{{ $field->name }}']">

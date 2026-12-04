@@ -11,7 +11,7 @@
 @section('content')
     <article>
         <p class="meta">
-            {{ optional($article->published_at)->format('Y/m/d H:i') }}
+            @jalali($article->published_at, 'Y/m/d H:i')
             @if ($article->category)
                 · <a href="{{ route('public.category', [$site, $article->category->slug]) }}">{{ $article->category->name }}</a>
             @endif

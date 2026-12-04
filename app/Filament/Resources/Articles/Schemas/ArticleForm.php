@@ -8,6 +8,7 @@ use App\Models\Author;
 use App\Models\Category;
 use App\Models\Media;
 use App\Models\User;
+use App\Support\Tenancy\SiteScope;
 use App\Support\Tenancy\AuthorizedSiteOptions;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Builder;
@@ -463,12 +464,54 @@ class ArticleForm
     private static function featuredImageSection(): Section
     {
         return Section::make('تصویر شاخص')
-            ->description('تصویر اصلی خبر')
+            ->description('از کتابخانه رسانه انتخاب کنید یا فایل جدید بارگذاری کنید')
             ->icon(Heroicon::OutlinedPhoto)
             ->iconColor('info')
             ->schema([
+                Select::make('featured_media_id')
+                    ->label('انتخاب از کتابخانه رسانه')
+                    ->placeholder('جستجوی نام فایل تصویر...')
+                    ->searchable()
+                    ->getSearchResultsUsing(function (string $search, callable $get): array {
+                        $siteId = $get('site_id');
+                        if (! $siteId) {
+                            return [];
+                        }
+
+                        return Media::query()
+                            ->withoutGlobalScopes([SiteScope::class])
+                            ->where('site_id', $siteId)
+                            ->where('mime_type', 'like', 'image/%')
+                            ->where('visibility', 'public')
+                            ->when($search !== '', fn ($q) => $q->where('original_name', 'like', '%'.$search.'%'))
+                            ->orderByDesc('created_at')
+                            ->limit(40)
+                            ->pluck('original_name', 'id')
+                            ->all();
+                    })
+                    ->getOptionLabelUsing(fn ($value): ?string => Media::query()
+                        ->withoutGlobalScopes([SiteScope::class])
+                        ->whereKey($value)
+                        ->value('original_name'))
+                    ->nullable()
+                    ->live(),
+                Placeholder::make('featured_media_preview')
+                    ->label('پیش‌نمایش')
+                    ->visible(fn (callable $get): bool => filled($get('featured_media_id')))
+                    ->content(function (callable $get): HtmlString {
+                        $media = Media::query()
+                            ->withoutGlobalScopes([SiteScope::class])
+                            ->find($get('featured_media_id'));
+                        if (! $media?->publicUrl()) {
+                            return new HtmlString('<span class="text-sm text-gray-500">پیش‌نمایش در دسترس نیست</span>');
+                        }
+
+                        return new HtmlString(
+                            '<img src="'.e($media->publicUrl()).'" alt="'.e($media->alt_text ?: $media->original_name).'" style="max-width:100%;border-radius:12px;border:1px solid #dceaf6;" />'
+                        );
+                    }),
                 FileUpload::make('featured_image')
-                    ->hiddenLabel()
+                    ->label('یا بارگذاری فایل جدید')
                     ->image()
                     ->directory('articles/featured')
                     ->disk('public')

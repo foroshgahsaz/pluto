@@ -116,6 +116,24 @@
             </article>
         </section>
 
+        @if (! empty($d['roleKpis']))
+            <section class="role-kpi-panel">
+                <div class="panel-head">
+                    <h3>شاخص‌های نقش شما ({{ $d['roleKpiLabel'] }})</h3>
+                    <span class="qtag ready">● KPI نقش</span>
+                </div>
+                <div class="role-kpi-grid">
+                    @foreach ($d['roleKpis'] as $kpi)
+                        <article class="role-kpi-card">
+                            <span class="role-kpi-label">{{ $kpi['label'] }}</span>
+                            <strong class="role-kpi-value">{{ $kpi['value'] }}</strong>
+                            <small class="role-kpi-hint">{{ $kpi['hint'] }}</small>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         <section class="grid-main">
             <article class="panel">
                 <div class="panel-head">

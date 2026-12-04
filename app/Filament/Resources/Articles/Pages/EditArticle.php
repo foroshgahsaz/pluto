@@ -5,7 +5,9 @@ namespace App\Filament\Resources\Articles\Pages;
 use App\Enums\ArticleStatus;
 use App\Filament\Concerns\GuardsAuthorizedSiteId;
 use App\Filament\Resources\Articles\ArticleResource;
+use App\Livewire\Admin\ArticleEditInsightsPanel;
 use App\Models\Article;
+use App\Services\Editorial\ArticleEditLockService;
 use App\Services\Editorial\ArticleRevisionRecorder;
 use App\Services\Editorial\StoreArticleFeaturedImage;
 use App\Services\Editorial\SyncArticleGallery;
@@ -17,7 +19,10 @@ use App\Forms\Components\JalaliDateTimePicker;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Schemas\Components\Livewire;
+use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 
 class EditArticle extends EditRecord
 {
@@ -25,10 +30,61 @@ class EditArticle extends EditRecord
 
     protected static string $resource = ArticleResource::class;
 
+    public bool $editLockBlocked = false;
+
     /** @var array<string, mixed> */
     protected array $extraBodyAttributes = [
         'class' => 'pluto-article-form-page',
     ];
+
+    public function mount(int|string $record): void
+    {
+        parent::mount($record);
+        $this->applyEditLock();
+    }
+
+    public function destroy(): void
+    {
+        $user = auth()->user();
+        if ($user) {
+            app(ArticleEditLockService::class)->release($this->getRecord(), $user);
+        }
+
+        parent::destroy();
+    }
+
+    public function content(Schema $schema): Schema
+    {
+        return $schema->components([
+            Livewire::make(ArticleEditInsightsPanel::class, fn (): array => [
+                'articleId' => $this->getRecord()->getKey(),
+            ]),
+            $this->getFormContentComponent(),
+            $this->getRelationManagersContentComponent(),
+        ]);
+    }
+
+    protected function applyEditLock(): void
+    {
+        $user = auth()->user();
+        if (! $user) {
+            return;
+        }
+
+        /** @var Article $article */
+        $article = $this->getRecord();
+        $locks = app(ArticleEditLockService::class);
+
+        if ($locks->isLockedByOther($article, $user)) {
+            $this->editLockBlocked = true;
+            $this->form->disabled();
+
+            return;
+        }
+
+        $locks->acquire($article, $user);
+        $this->editLockBlocked = false;
+    }
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
@@ -42,6 +98,13 @@ class EditArticle extends EditRecord
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
+        $user = auth()->user();
+        if ($user && app(ArticleEditLockService::class)->isLockedByOther($this->getRecord(), $user)) {
+            throw ValidationException::withMessages([
+                'title' => 'این خبر توسط کاربر دیگری در حال ویرایش است.',
+            ]);
+        }
+
         $data['site_id'] = $this->getRecord()->site_id;
         $data = $this->guardSiteId($data, 'articles.update', sanitizeBody: true);
         $data['updated_by'] = auth()->id();
