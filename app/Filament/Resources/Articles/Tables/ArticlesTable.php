@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Articles\Tables;
 
+use App\Enums\ArticleFormat;
 use App\Enums\ArticleStatus;
 use App\Models\Author;
 use App\Support\PersianDate;
@@ -18,6 +19,16 @@ class ArticlesTable
         return $table
             ->columns([
                 TextColumn::make('title')->label('عنوان')->searchable()->limit(40),
+                TextColumn::make('format')
+                    ->label('نوع')
+                    ->badge()
+                    ->formatStateUsing(fn (ArticleFormat|string $state): string => $state instanceof ArticleFormat ? $state->label() : ArticleFormat::from($state)->label()),
+                TextColumn::make('short_code')
+                    ->label('لینک کوتاه')
+                    ->toggleable()
+                    ->copyable()
+                    ->copyableState(fn ($record) => $record->shortLinkUrl())
+                    ->placeholder('—'),
                 TextColumn::make('site.name')->label('سایت')->sortable(),
                 TextColumn::make('category.name')->label('دسته'),
                 TextColumn::make('author.display_name')->label('نویسنده')->toggleable(),
@@ -41,6 +52,11 @@ class ArticlesTable
                     ->formatStateUsing(fn ($state): string => PersianDate::format($state, 'Y/m/d H:i')),
             ])
             ->filters([
+                SelectFilter::make('format')
+                    ->label('نوع خبر')
+                    ->options(collect(ArticleFormat::cases())->mapWithKeys(
+                        fn (ArticleFormat $f): array => [$f->value => $f->label()]
+                    )),
                 SelectFilter::make('status')
                     ->label('وضعیت')
                     ->options(collect(ArticleStatus::cases())->mapWithKeys(

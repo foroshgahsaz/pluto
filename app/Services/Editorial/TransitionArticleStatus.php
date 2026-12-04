@@ -161,6 +161,7 @@ class TransitionArticleStatus
                 ArticleStatus::Published,
             );
 
+            app(SyncArticleFormatTags::class)->handle($published);
             $this->dispatchSyndication($published);
 
             return $published;
@@ -220,6 +221,7 @@ class TransitionArticleStatus
             $this->notifications->notifyArticleTransition($actor, $fresh, $from, $to);
 
             if ($to === ArticleStatus::Published) {
+                app(SyncArticleFormatTags::class)->handle($fresh);
                 $this->dispatchSyndication($fresh);
             }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\PublicSite;
 
+use App\Enums\ArticleFormat;
 use App\Http\Controllers\Controller;
 use App\Models\Site;
 use App\Services\Analytics\RecordPageView;
@@ -25,7 +26,38 @@ class ArticleController extends Controller
             'branding' => $this->viewData->branding($site),
             'menu' => $this->viewData->primaryMenu($site),
             'articles' => $this->articles->archive(12),
+            'pageTitle' => 'آرشیو اخبار',
         ]);
+    }
+
+    public function photoNews(Site $site): View
+    {
+        return view('public.articles.index', [
+            'site' => $site,
+            'branding' => $this->viewData->branding($site),
+            'menu' => $this->viewData->primaryMenu($site),
+            'articles' => $this->articles->byFormats(ArticleFormat::forPhotoArchive(), 12),
+            'pageTitle' => 'اخبار تصویری',
+        ]);
+    }
+
+    public function videoNews(Site $site): View
+    {
+        return view('public.articles.index', [
+            'site' => $site,
+            'branding' => $this->viewData->branding($site),
+            'menu' => $this->viewData->primaryMenu($site),
+            'articles' => $this->articles->byFormats(ArticleFormat::forVideoArchive(), 12),
+            'pageTitle' => 'اخبار ویدیویی',
+        ]);
+    }
+
+    public function shortLink(Site $site, string $code): \Illuminate\Http\RedirectResponse
+    {
+        $article = $this->articles->findPublishedByShortCode($code);
+        abort_unless($article && (int) $article->site_id === (int) $site->id, 404);
+
+        return redirect()->route('public.article', [$site, $article->slug]);
     }
 
     public function show(Site $site, string $slug): View

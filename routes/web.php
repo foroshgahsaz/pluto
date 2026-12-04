@@ -30,6 +30,11 @@ Route::prefix('{site:slug}')
     ->group(function (): void {
         Route::get('/', [HomeController::class, 'show'])->name('public.home');
         Route::get('/news', [ArticleController::class, 'index'])->name('public.news');
+        Route::get('/photo-news', [ArticleController::class, 'photoNews'])->name('public.photo_news');
+        Route::get('/video-news', [ArticleController::class, 'videoNews'])->name('public.video_news');
+        Route::get('/n/{code}', [ArticleController::class, 'shortLink'])
+            ->where('code', '[A-Za-z0-9]{6,12}')
+            ->name('public.article.short');
         Route::get('/news/{slug}', [ArticleController::class, 'show'])->name('public.article');
         Route::get('/search', [ArticleController::class, 'search'])->name('public.search');
         Route::get('/category/{slug}', [CategoryController::class, 'show'])->name('public.category');

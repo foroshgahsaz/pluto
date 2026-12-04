@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Articles\Schemas;
 
+use App\Enums\ArticleFormat;
+use App\Models\Article;
 use App\Models\Author;
 use App\Models\Category;
 use App\Models\Media;
@@ -42,6 +44,7 @@ class ArticleForm
                 Flex::make([
                     Group::make([
                         static::contentSection(),
+                        static::multimediaSection(),
                         static::customBlocksSection(),
                         static::editorNoteSection(),
                     ])
@@ -107,6 +110,16 @@ class ArticleForm
                     ->maxLength(255)
                     ->extraInputAttributes(['dir' => 'ltr', 'class' => 'pluto-article-slug']),
 
+                Select::make('format')
+                    ->label('نوع خبر')
+                    ->options(collect(ArticleFormat::cases())->mapWithKeys(
+                        fn (ArticleFormat $f) => [$f->value => $f->label()]
+                    ))
+                    ->default(ArticleFormat::Text->value)
+                    ->required()
+                    ->live()
+                    ->native(false),
+
                 Textarea::make('summary')
                     ->label('خلاصه خبر')
                     ->placeholder('چکیده‌ای کوتاه از مهم‌ترین نکات خبر بنویسید...')
@@ -149,6 +162,106 @@ class ArticleForm
             ])
             ->columns(['default' => 1, 'lg' => 1])
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--content']);
+    }
+
+    private static function multimediaSection(): Section
+    {
+        return Section::make('محتوای چندرسانه‌ای')
+            ->description('گالری تصویر و ویدیو بر اساس نوع خبر')
+            ->icon(Heroicon::OutlinedFilm)
+            ->iconColor('info')
+            ->schema([
+                Select::make('gallery_media_ids')
+                    ->label('تصاویر گالری')
+                    ->multiple()
+                    ->searchable()
+                    ->options(fn (callable $get): array => static::mediaOptions($get('site_id'), 'image'))
+                    ->helperText('حداکثر ۳۰ تصویر از کتابخانه رسانه')
+                    ->dehydrated(false)
+                    ->visible(fn (callable $get): bool => in_array($get('format'), [
+                        ArticleFormat::Photo->value,
+                        ArticleFormat::Mixed->value,
+                    ], true)),
+
+                TextInput::make('photographer')
+                    ->label('عکاس')
+                    ->maxLength(120)
+                    ->visible(fn (callable $get): bool => in_array($get('format'), [
+                        ArticleFormat::Photo->value,
+                        ArticleFormat::Mixed->value,
+                    ], true)),
+
+                Textarea::make('gallery_caption')
+                    ->label('شرح گالری')
+                    ->rows(2)
+                    ->visible(fn (callable $get): bool => in_array($get('format'), [
+                        ArticleFormat::Photo->value,
+                        ArticleFormat::Mixed->value,
+                    ], true)),
+
+                Select::make('video_media_id')
+                    ->label('فایل ویدیو')
+                    ->searchable()
+                    ->options(fn (callable $get): array => static::mediaOptions($get('site_id'), 'video'))
+                    ->nullable()
+                    ->visible(fn (callable $get): bool => in_array($get('format'), [
+                        ArticleFormat::Video->value,
+                        ArticleFormat::Mixed->value,
+                    ], true)),
+
+                TextInput::make('video_embed_url')
+                    ->label('لینک جاسازی ویدیو (آپارات / یوتیوب)')
+                    ->url()
+                    ->placeholder('https://www.aparat.com/v/...')
+                    ->helperText('در صورت نبود فایل آپلودشده، از این لینک استفاده می‌شود.')
+                    ->visible(fn (callable $get): bool => in_array($get('format'), [
+                        ArticleFormat::Video->value,
+                        ArticleFormat::Mixed->value,
+                    ], true)),
+
+                TextInput::make('video_duration_seconds')
+                    ->label('مدت ویدیو (ثانیه)')
+                    ->numeric()
+                    ->minValue(0)
+                    ->visible(fn (callable $get): bool => in_array($get('format'), [
+                        ArticleFormat::Video->value,
+                        ArticleFormat::Mixed->value,
+                    ], true)),
+
+                Toggle::make('show_combined_media_badge')
+                    ->label('نمایش «+ عکس و فیلم» در عنوان عمومی')
+                    ->inline(false)
+                    ->visible(fn (callable $get): bool => $get('format') === ArticleFormat::Mixed->value),
+            ])
+            ->columns(['default' => 1, 'lg' => 1])
+            ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--multimedia']);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private static function mediaOptions(mixed $siteId, ?string $kind = null): array
+    {
+        if (! $siteId) {
+            return [];
+        }
+
+        $query = Media::query()
+            ->withoutGlobalScopes()
+            ->where('site_id', (int) $siteId)
+            ->orderByDesc('id')
+            ->limit(250);
+
+        if ($kind === 'image') {
+            $query->where('mime_type', 'like', 'image/%');
+        } elseif ($kind === 'video') {
+            $query->where('mime_type', 'like', 'video/%');
+        }
+
+        return $query
+            ->get(['id', 'original_name'])
+            ->mapWithKeys(fn (Media $media) => [$media->id => $media->original_name])
+            ->all();
     }
 
     private static function customBlocksSection(): Section
@@ -329,6 +442,20 @@ class ArticleForm
                     ->label('توضیح سئو')
                     ->placeholder('توضیح کوتاه برای نتایج جستجو...')
                     ->rows(3),
+
+                Placeholder::make('short_link_preview')
+                    ->label('لینک کوتاه')
+                    ->content(function (?Article $record): HtmlString {
+                        if (! $record instanceof Article || blank($record->short_code)) {
+                            return new HtmlString('<span class="text-gray-500 text-sm">پس از ذخیره، لینک کوتاه ساخته می‌شود.</span>');
+                        }
+                        $url = e($record->shortLinkUrl() ?? '—');
+
+                        return new HtmlString(
+                            '<code dir="ltr" class="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded block">'.$url.'</code>'
+                        );
+                    })
+                    ->visibleOn('edit'),
             ])
             ->columns(['default' => 1, 'lg' => 1])
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--publish']);

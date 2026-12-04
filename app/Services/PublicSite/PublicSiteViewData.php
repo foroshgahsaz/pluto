@@ -90,6 +90,8 @@ class PublicSiteViewData
                     (int) ($section->config_json['category_id'] ?? 0),
                     $limit,
                 )->getCollection(),
+                HomepageSectionType::PhotoLatest => $this->articles->latestPhoto($limit),
+                HomepageSectionType::VideoLatest => $this->articles->latestVideo($limit),
                 default => collect(),
             };
 

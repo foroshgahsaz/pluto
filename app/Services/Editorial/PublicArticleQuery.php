@@ -2,6 +2,7 @@
 
 namespace App\Services\Editorial;
 
+use App\Enums\ArticleFormat;
 use App\Models\Article;
 use App\Support\Tenancy\SiteContext;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -58,8 +59,57 @@ class PublicArticleQuery
     {
         return $this->publishedBase()
             ->where('slug', $slug)
-            ->with(['category', 'author', 'tags', 'keywords', 'featuredMedia'])
+            ->with([
+                'category',
+                'author',
+                'tags',
+                'keywords',
+                'featuredMedia',
+                'videoMedia',
+                'attachments.media',
+            ])
             ->first();
+    }
+
+    public function findPublishedByShortCode(string $code): ?Article
+    {
+        return $this->publishedBase()
+            ->where('short_code', $code)
+            ->first();
+    }
+
+    /**
+     * @param  list<ArticleFormat>  $formats
+     */
+    public function byFormats(array $formats, int $perPage = 15): LengthAwarePaginator
+    {
+        $values = collect($formats)->map(fn (ArticleFormat $f) => $f->value)->all();
+
+        return $this->publishedBase()
+            ->whereIn('format', $values)
+            ->latest('published_at')
+            ->with(['featuredMedia', 'category'])
+            ->paginate($perPage);
+    }
+
+    public function latestPhoto(int $limit = 10): Collection
+    {
+        return $this->publishedBase()
+            ->whereIn('format', collect(ArticleFormat::forPhotoArchive())->map->value->all())
+            ->latest('published_at')
+            ->limit($limit)
+            ->with(['featuredMedia'])
+            ->get();
+    }
+
+    public function latestVideo(int $limit = 10): Collection
+    {
+        return $this->publishedBase()
+            ->whereIn('format', collect(ArticleFormat::forVideoArchive())->map->value->all())
+            ->latest('published_at')
+            ->limit($limit)
+            ->with(['featuredMedia', 'videoMedia'])
+            ->get();
     }
 
     public function archive(int $perPage = 20): LengthAwarePaginator

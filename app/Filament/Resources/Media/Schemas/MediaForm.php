@@ -41,10 +41,14 @@ class MediaForm
                                     ->disk('local')
                                     ->directory('tmp-uploads')
                                     ->visibility('private')
-                                    ->maxSize((int) config('pluto.media.max_document_kb', 20480))
+                                    ->maxSize(max(
+                                        (int) config('pluto.media.max_document_kb', 20480),
+                                        (int) config('pluto.media.max_video_kb', 102400),
+                                    ))
                                     ->acceptedFileTypes(array_merge(
                                         config('pluto.media.allowed_image_mimes', []),
                                         config('pluto.media.allowed_document_mimes', []),
+                                        config('pluto.media.allowed_video_mimes', []),
                                     ))
                                     ->dehydrated(false)
                                     ->visibleOn('create'),
