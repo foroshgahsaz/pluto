@@ -364,6 +364,7 @@ class ArticleForm
                             ->pluck('name', 'id');
                     })
                     ->searchable()
+                    ->native(false)
                     ->nullable(),
 
                 Select::make('author_id')
@@ -380,6 +381,7 @@ class ArticleForm
                             ->pluck('display_name', 'id');
                     })
                     ->searchable()
+                    ->native(false)
                     ->nullable(),
 
                 Select::make('editor_id')
@@ -387,6 +389,7 @@ class ArticleForm
                     ->placeholder('انتخاب مدیر محتوا')
                     ->options(fn () => User::query()->orderBy('name')->pluck('name', 'id'))
                     ->searchable()
+                    ->native(false)
                     ->nullable(),
 
                 Select::make('tags')
@@ -401,6 +404,7 @@ class ArticleForm
                     )
                     ->preload()
                     ->searchable()
+                    ->native(false)
                     ->placeholder('افزودن برچسب'),
 
                 TagsInput::make('keyword_list')
@@ -472,6 +476,7 @@ class ArticleForm
                     ->label('انتخاب از کتابخانه رسانه')
                     ->placeholder('جستجوی نام فایل تصویر...')
                     ->searchable()
+                    ->native(false)
                     ->getSearchResultsUsing(function (string $search, callable $get): array {
                         $siteId = $get('site_id');
                         if (! $siteId) {
