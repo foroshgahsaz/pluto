@@ -42,6 +42,7 @@ class PageForm
             JalaliDateTimePicker::make('published_at')->label('زمان انتشار')->nullable(),
             RichEditor::make('body')
                 ->label('محتوا')
+                ->helperText('برای نمایش فرم در متن، بنویسید: [form:اسلاگ-فرم]')
                 ->columnSpanFull()
                 ->fileAttachmentsDisk('public')
                 ->fileAttachmentsDirectory('editor-uploads')

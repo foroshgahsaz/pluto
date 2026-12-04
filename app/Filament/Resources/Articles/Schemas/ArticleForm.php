@@ -128,6 +128,7 @@ class ArticleForm
                 RichEditor::make('body')
                     ->label('متن خبر')
                     ->placeholder('متن کامل خبر را اینجا بنویسید...')
+                    ->helperText('برای نمایش فرم در متن، بنویسید: [form:اسلاگ-فرم] — اسلاگ را از فرم‌ساز کپی کنید.')
                     ->columnSpanFull()
                     ->fileAttachmentsDisk('public')
                     ->fileAttachmentsDirectory('editor-uploads')
@@ -310,6 +311,34 @@ class ArticleForm
                                     ->required(),
                                 TextInput::make('caption')
                                     ->label('عنوان نمایشی'),
+                            ]),
+                        Block::make('form')
+                            ->label('فرم')
+                            ->icon(Heroicon::OutlinedClipboardDocumentList)
+                            ->schema([
+                                Select::make('form_id')
+                                    ->label('فرم فعال سایت')
+                                    ->options(function ($livewire): array {
+                                        $siteId = null;
+                                        if (method_exists($livewire, 'getRecord') && $livewire->getRecord()) {
+                                            $siteId = $livewire->getRecord()->site_id;
+                                        }
+                                        $siteId ??= data_get($livewire, 'data.site_id');
+                                        if (! $siteId) {
+                                            return [];
+                                        }
+
+                                        return \App\Models\Form::query()
+                                            ->withoutGlobalScopes()
+                                            ->where('site_id', $siteId)
+                                            ->where('is_active', true)
+                                            ->orderBy('title')
+                                            ->pluck('title', 'id')
+                                            ->all();
+                                    })
+                                    ->searchable()
+                                    ->required()
+                                    ->helperText('فرم داخل خبر نمایش داده می‌شود و پاسخ‌ها در فرم‌ساز ثبت می‌شوند.'),
                             ]),
                     ])
                     ->collapsed()

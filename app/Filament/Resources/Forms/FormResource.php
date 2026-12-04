@@ -11,6 +11,7 @@ use App\Filament\Resources\Forms\Schemas\FormForm;
 use App\Filament\Resources\Forms\Tables\FormsTable;
 use App\Models\Form;
 use App\Models\User;
+use App\Services\Forms\UnreadFormSubmissionCounter;
 use App\Support\Tenancy\SiteScope;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -80,6 +81,23 @@ class FormResource extends Resource
     {
         return parent::getRecordRouteBindingEloquentQuery()
             ->withoutGlobalScopes([SoftDeletingScope::class, SiteScope::class]);
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = app(UnreadFormSubmissionCounter::class)->forUser(auth()->user());
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'پاسخ خوانده‌نشده فرم';
     }
 
     public static function canViewAny(): bool
