@@ -15,6 +15,7 @@ use App\Services\Sms\KavenegarSmsGateway;
 use App\Services\Sms\LogSmsGateway;
 use App\Support\Tenancy\SiteContext;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -95,5 +96,9 @@ class AppServiceProvider extends ServiceProvider
         if (config('pluto.security.force_https')) {
             URL::forceScheme('https');
         }
+
+        Blade::directive('jalali', function (string $expression): string {
+            return "<?php echo e(\\App\\Support\\PersianDate::format({$expression})); ?>";
+        });
     }
 }

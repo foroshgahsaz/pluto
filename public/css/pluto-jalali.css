@@ -1,0 +1,22 @@
+/* Shared Shamsi calendar popover (public forms + optional reuse) */
+.pluto-jalali-picker { position: relative; width: 100%; }
+.pluto-jalali-trigger-row { margin-top: 0.45rem; }
+.pluto-jalali-trigger {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 1px solid #cfe3f5; background: #f4faff; color: #1a5f8f;
+  border-radius: 999px; padding: 0.28rem 0.7rem; font-size: 0.75rem; cursor: pointer;
+}
+.pluto-jalali-popover {
+  position: absolute; z-index: 80; inset-inline-start: 0; top: calc(100% + 0.35rem);
+  width: min(100%, 20rem); background: #fff; border: 1px solid #d5e7f7;
+  border-radius: 14px; box-shadow: 0 16px 40px rgba(35, 84, 130, 0.16); padding: 0.75rem;
+}
+.pluto-jalali-popover__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.55rem; color: #17365d; }
+.pluto-jalali-popover__head button { width: 1.8rem; height: 1.8rem; border-radius: 999px; border: 1px solid #d7e6f4; background: #fff; cursor: pointer; }
+.pluto-jalali-popover__weekdays, .pluto-jalali-popover__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.2rem; text-align: center; }
+.pluto-jalali-popover__weekdays span { font-size: 0.72rem; color: #8ca1b8; padding: 0.2rem 0; }
+.pluto-jalali-day { height: 2rem; border: 0; border-radius: 0.55rem; background: transparent; color: #17365d; cursor: pointer; }
+.pluto-jalali-day.is-empty { visibility: hidden; }
+.pluto-jalali-day.is-selected, .pluto-jalali-day:hover:not(.is-empty) { background: #168de0; color: #fff; }
+.pluto-jalali-popover__footer { display: flex; justify-content: space-between; margin-top: 0.55rem; }
+.pluto-jalali-popover__footer button { border: 0; background: transparent; color: #5d7a97; cursor: pointer; font-size: 0.78rem; }

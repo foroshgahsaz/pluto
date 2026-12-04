@@ -27,6 +27,8 @@ class RelatedArticlesPanel extends Component
 
     public string $status = 'all';
 
+    public string $roleScope = 'all';
+
     public ?int $authorId = null;
 
     public function updatedSearch(): void
@@ -41,6 +43,17 @@ class RelatedArticlesPanel extends Component
 
     public function updatedAuthorId(): void
     {
+        $this->resetPage();
+    }
+
+    public function updatedRoleScope(): void
+    {
+        $this->resetPage();
+    }
+
+    public function setRoleScope(string $scope): void
+    {
+        $this->roleScope = $scope;
         $this->resetPage();
     }
 
@@ -88,6 +101,13 @@ class RelatedArticlesPanel extends Component
                 'draft' => 'پیش‌نویس',
                 'scheduled' => 'زمان‌بندی',
             ],
+            'roleScopeLabels' => $this->userId ? [
+                'all' => 'همه نقش‌ها',
+                'created' => 'ایجادکرده',
+                'edited' => 'ویراستار',
+                'published' => 'منتشرکننده',
+                'authored' => 'نویسنده',
+            ] : [],
         ]);
     }
 
@@ -97,7 +117,29 @@ class RelatedArticlesPanel extends Component
 
         if ($this->userId) {
             $userId = $this->userId;
-            $query->where(function (Builder $q) use ($userId): void {
+            $scope = $this->roleScope;
+            $query->where(function (Builder $q) use ($userId, $scope): void {
+                if ($scope === 'created') {
+                    $q->where('created_by', $userId);
+
+                    return;
+                }
+                if ($scope === 'edited') {
+                    $q->where('editor_id', $userId);
+
+                    return;
+                }
+                if ($scope === 'published') {
+                    $q->where('published_by', $userId);
+
+                    return;
+                }
+                if ($scope === 'authored') {
+                    $q->whereHas('author', fn (Builder $author) => $author->where('user_id', $userId));
+
+                    return;
+                }
+
                 $q->where('created_by', $userId)
                     ->orWhere('editor_id', $userId)
                     ->orWhere('published_by', $userId)

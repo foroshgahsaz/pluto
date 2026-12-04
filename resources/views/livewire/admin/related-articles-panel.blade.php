@@ -17,6 +17,21 @@
     </div>
 
     <div class="pluto-related-articles__filters">
+        @if (! empty($roleScopeLabels))
+            @foreach ($roleScopeLabels as $key => $label)
+                <button
+                    type="button"
+                    wire:click="setRoleScope('{{ $key }}')"
+                    @class([
+                        'pluto-related-articles__chip pluto-related-articles__chip--role',
+                        'is-active' => $roleScope === $key,
+                    ])
+                >
+                    <span>{{ $label }}</span>
+                </button>
+            @endforeach
+        @endif
+
         @foreach ($statusLabels as $key => $label)
             <button
                 type="button"
