@@ -20,6 +20,10 @@ class ReportStatsOverview extends StatsOverviewWidget
 
     protected static ?int $sort = 1;
 
+    protected int|string|array $columnSpan = 'full';
+
+    protected int|array|null $columns = 4;
+
     public static function canView(): bool
     {
         return ArticleStatsOverview::canView();

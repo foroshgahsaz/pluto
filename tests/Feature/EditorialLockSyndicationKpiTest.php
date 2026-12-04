@@ -73,6 +73,38 @@ class EditorialLockSyndicationKpiTest extends TestCase
         Queue::assertPushed(SyndicatePublishedArticleJob::class, fn ($job) => $job->articleId === $article->id);
     }
 
+    public function test_syndicate_sends_photo_when_featured_media_is_public(): void
+    {
+        Http::fake(['*' => Http::response(['ok' => true], 200)]);
+
+        $site = Site::factory()->create(['slug' => 'photo-site']);
+        $media = \App\Models\Media::factory()->for($site)->create([
+            'visibility' => 'public',
+            'disk' => 'public',
+            'path' => 'samples/hero.jpg',
+            'mime_type' => 'image/jpeg',
+        ]);
+        $article = Article::factory()->for($site)->create([
+            'status' => ArticleStatus::Published,
+            'slug' => 'with-photo',
+            'featured_media_id' => $media->id,
+        ]);
+
+        SiteSyndicationChannel::query()->create([
+            'site_id' => $site->id,
+            'platform' => SyndicationPlatform::Telegram,
+            'is_enabled' => true,
+            'bot_token' => 'token-test',
+            'chat_id' => '-1001',
+        ]);
+
+        app(SyndicateArticleToChannels::class)->handle($article);
+
+        Http::assertSent(function ($request): bool {
+            return str_contains($request->url(), 'sendPhoto');
+        });
+    }
+
     public function test_syndicate_sends_to_enabled_channel(): void
     {
         Http::fake(['*' => Http::response(['ok' => true], 200)]);

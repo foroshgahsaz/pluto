@@ -1,5 +1,19 @@
 <x-filament-panels::page>
-    <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
-        گزارش‌ها فقط روی سایت‌های مجاز شما محاسبه می‌شوند. از فیلتر بالای صفحه برای محدود کردن بازه زمانی یا یک سایت استفاده کنید.
-    </p>
+    <div class="pluto-reports-intro" dir="rtl">
+        <div class="pluto-reports-intro__card">
+            <div>
+                <h2>مرور عملکرد سامانه</h2>
+                <p>
+                    اعداد فقط روی سایت‌هایی محاسبه می‌شوند که به شما دسترسی دارند. از دکمه
+                    <strong>فیلتر</strong>
+                    در بالای صفحه می‌توانید بازه زمانی یا یک سایت مشخص را انتخاب کنید.
+                </p>
+            </div>
+            <div class="pluto-reports-intro__chips" aria-hidden="true">
+                <span>نمودارهای فشرده</span>
+                <span>به‌روز با فیلتر</span>
+                <span>جدول تفکیکی</span>
+            </div>
+        </div>
+    </div>
 </x-filament-panels::page>
