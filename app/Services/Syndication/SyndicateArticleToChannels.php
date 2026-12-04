@@ -26,10 +26,20 @@ class SyndicateArticleToChannels
         /** @var Site $site */
         $site = $article->site;
 
+        $selectedIds = $article->syndicationChannels()
+            ->pluck('site_syndication_channels.id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        if ($selectedIds === []) {
+            return;
+        }
+
         $channels = SiteSyndicationChannel::query()
             ->withoutGlobalScopes()
             ->where('site_id', $site->id)
             ->where('is_enabled', true)
+            ->whereIn('id', $selectedIds)
             ->whereNotNull('bot_token')
             ->whereNotNull('chat_id')
             ->get();

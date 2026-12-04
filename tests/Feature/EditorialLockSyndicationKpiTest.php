@@ -90,13 +90,14 @@ class EditorialLockSyndicationKpiTest extends TestCase
             'featured_media_id' => $media->id,
         ]);
 
-        SiteSyndicationChannel::query()->create([
+        $channel = SiteSyndicationChannel::query()->create([
             'site_id' => $site->id,
             'platform' => SyndicationPlatform::Telegram,
             'is_enabled' => true,
             'bot_token' => 'token-test',
             'chat_id' => '-1001',
         ]);
+        $article->syndicationChannels()->sync([$channel->id]);
 
         app(SyndicateArticleToChannels::class)->handle($article);
 
@@ -117,6 +118,68 @@ class EditorialLockSyndicationKpiTest extends TestCase
             'summary' => 'خلاصه',
         ]);
 
+        $channel = SiteSyndicationChannel::query()->create([
+            'site_id' => $site->id,
+            'platform' => SyndicationPlatform::Telegram,
+            'is_enabled' => true,
+            'bot_token' => 'token-test',
+            'chat_id' => '-1001',
+        ]);
+        $article->syndicationChannels()->sync([$channel->id]);
+
+        app(SyndicateArticleToChannels::class)->handle($article);
+
+        Http::assertSentCount(1);
+        $this->assertDatabaseHas('article_syndication_logs', [
+            'article_id' => $article->id,
+            'status' => 'sent',
+        ]);
+    }
+
+    public function test_syndicate_skips_channels_not_selected_on_article(): void
+    {
+        Http::fake(['*' => Http::response(['ok' => true], 200)]);
+
+        $site = Site::factory()->create(['slug' => 'pick-site']);
+        $article = Article::factory()->for($site)->create([
+            'status' => ArticleStatus::Published,
+            'slug' => 'picked-news',
+        ]);
+        $telegram = SiteSyndicationChannel::query()->create([
+            'site_id' => $site->id,
+            'platform' => SyndicationPlatform::Telegram,
+            'is_enabled' => true,
+            'bot_token' => 'token-telegram',
+            'chat_id' => '-1001',
+        ]);
+        SiteSyndicationChannel::query()->create([
+            'site_id' => $site->id,
+            'platform' => SyndicationPlatform::Bale,
+            'is_enabled' => true,
+            'bot_token' => 'token-bale',
+            'chat_id' => '-1002',
+        ]);
+        $article->syndicationChannels()->sync([$telegram->id]);
+
+        app(SyndicateArticleToChannels::class)->handle($article);
+
+        Http::assertSentCount(1);
+        $this->assertSame(1, \App\Models\ArticleSyndicationLog::query()->count());
+        $this->assertDatabaseHas('article_syndication_logs', [
+            'article_id' => $article->id,
+            'site_syndication_channel_id' => $telegram->id,
+            'status' => 'sent',
+        ]);
+    }
+
+    public function test_syndicate_does_nothing_when_no_channel_selected(): void
+    {
+        Http::fake(['*' => Http::response(['ok' => true], 200)]);
+
+        $site = Site::factory()->create();
+        $article = Article::factory()->for($site)->create([
+            'status' => ArticleStatus::Published,
+        ]);
         SiteSyndicationChannel::query()->create([
             'site_id' => $site->id,
             'platform' => SyndicationPlatform::Telegram,
@@ -127,11 +190,25 @@ class EditorialLockSyndicationKpiTest extends TestCase
 
         app(SyndicateArticleToChannels::class)->handle($article);
 
-        Http::assertSentCount(1);
-        $this->assertDatabaseHas('article_syndication_logs', [
-            'article_id' => $article->id,
-            'status' => 'sent',
-        ]);
+        Http::assertNothingSent();
+        $this->assertSame(0, \App\Models\ArticleSyndicationLog::query()->count());
+    }
+
+    public function test_only_platform_admin_can_manage_site_messengers(): void
+    {
+        $site = Site::factory()->create();
+        $platform = User::factory()->create(['is_platform_admin' => true]);
+        $regional = User::factory()->create();
+
+        $this->actingAs($platform);
+        $this->assertTrue(
+            \App\Filament\Resources\Sites\RelationManagers\SyndicationChannelsRelationManager::canViewForRecord($site, \App\Filament\Resources\Sites\Pages\EditSite::class)
+        );
+
+        $this->actingAs($regional);
+        $this->assertFalse(
+            \App\Filament\Resources\Sites\RelationManagers\SyndicationChannelsRelationManager::canViewForRecord($site, \App\Filament\Resources\Sites\Pages\EditSite::class)
+        );
     }
 
     public function test_role_kpi_returns_cards_for_journalist(): void

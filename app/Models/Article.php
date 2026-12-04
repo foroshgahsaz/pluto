@@ -161,6 +161,14 @@ class Article extends Model
         return $this->hasMany(ArticleAttachment::class)->orderBy('sort_order');
     }
 
+    public function syndicationChannels(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            SiteSyndicationChannel::class,
+            'article_syndication_channels',
+        )->withTimestamps();
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', ArticleStatus::Published)

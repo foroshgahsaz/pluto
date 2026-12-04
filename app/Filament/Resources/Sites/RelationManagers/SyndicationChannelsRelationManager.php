@@ -15,6 +15,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rules\Unique;
 
 class SyndicationChannelsRelationManager extends RelationManager
@@ -22,6 +23,16 @@ class SyndicationChannelsRelationManager extends RelationManager
     protected static string $relationship = 'syndicationChannels';
 
     protected static ?string $title = 'انتشار در پیام‌رسان‌ها';
+
+    public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
+    {
+        return auth()->user()?->isGlobalOperator() ?? false;
+    }
+
+    public function isReadOnly(): bool
+    {
+        return ! (auth()->user()?->isGlobalOperator() ?? false);
+    }
 
     public function form(Schema $schema): Schema
     {
@@ -46,7 +57,7 @@ class SyndicationChannelsRelationManager extends RelationManager
                 ->maxLength(120),
             Toggle::make('is_enabled')
                 ->label('فعال')
-                ->helperText('پس از تأیید انتشار، خبر به کانال ارسال می‌شود.')
+                ->helperText('فقط مدیر کل سامانه پیام‌رسان هر استان را تعریف می‌کند. خبرنگاران در فرم خبر انتخاب می‌کنند به کدام‌یک ارسال شود.')
                 ->default(false),
             TextInput::make('bot_token')
                 ->label('توکن ربات')

@@ -12,6 +12,7 @@ use App\Services\Editorial\ArticleRevisionRecorder;
 use App\Services\Editorial\StoreArticleFeaturedImage;
 use App\Services\Editorial\SyncArticleGallery;
 use App\Services\Editorial\SyncArticleKeywords;
+use App\Services\Editorial\SyncArticleSyndicationChannels;
 use App\Services\Editorial\TransitionArticleStatus;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -92,6 +93,7 @@ class EditArticle extends EditRecord
         $record = $this->getRecord();
         $data['keyword_list'] = $record->keywords()->pluck('keyword')->all();
         $data['gallery_media_ids'] = $record->attachments()->orderBy('sort_order')->pluck('media_id')->all();
+        $data['syndication_channel_ids'] = $record->syndicationChannels()->pluck('site_syndication_channels.id')->all();
 
         return $data;
     }
@@ -108,7 +110,7 @@ class EditArticle extends EditRecord
         $data['site_id'] = $this->getRecord()->site_id;
         $data = $this->guardSiteId($data, 'articles.update', sanitizeBody: true);
         $data['updated_by'] = auth()->id();
-        unset($data['featured_image'], $data['keyword_list'], $data['status'], $data['gallery_media_ids']);
+        unset($data['featured_image'], $data['keyword_list'], $data['status'], $data['gallery_media_ids'], $data['syndication_channel_ids']);
 
         return $data;
     }
@@ -120,10 +122,12 @@ class EditArticle extends EditRecord
         $state = $this->form->getState();
         $keywords = $state['keyword_list'] ?? [];
         $galleryIds = $state['gallery_media_ids'] ?? [];
+        $syndicationIds = $state['syndication_channel_ids'] ?? [];
 
         $record = parent::handleRecordUpdate($record, $data);
 
         app(SyncArticleGallery::class)->handle($record, is_array($galleryIds) ? $galleryIds : []);
+        app(SyncArticleSyndicationChannels::class)->handle($record, is_array($syndicationIds) ? $syndicationIds : []);
         app(SyncArticleKeywords::class)->handle($record, is_array($keywords) ? $keywords : []);
         app(StoreArticleFeaturedImage::class)->handle($record, is_string($featuredImage) ? $featuredImage : null, auth()->user());
         app(ArticleRevisionRecorder::class)->record($record, auth()->user(), 'ویرایش خبر');
