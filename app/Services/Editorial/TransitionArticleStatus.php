@@ -4,6 +4,7 @@ namespace App\Services\Editorial;
 
 use App\Enums\ArticleStatus;
 use App\Exceptions\InvalidArticleTransitionException;
+use App\Jobs\SyndicatePublishedArticleJob;
 use App\Models\Article;
 use App\Models\User;
 use App\Services\Notifications\SiteNotificationService;
@@ -160,6 +161,8 @@ class TransitionArticleStatus
                 ArticleStatus::Published,
             );
 
+            $this->dispatchSyndication($published);
+
             return $published;
         });
     }
@@ -216,7 +219,20 @@ class TransitionArticleStatus
             $fresh = $locked->fresh(['creator', 'site']);
             $this->notifications->notifyArticleTransition($actor, $fresh, $from, $to);
 
+            if ($to === ArticleStatus::Published) {
+                $this->dispatchSyndication($fresh);
+            }
+
             return $fresh;
         });
+    }
+
+    protected function dispatchSyndication(Article $article): void
+    {
+        if (! config('pluto.editorial.syndicate_on_publish', true)) {
+            return;
+        }
+
+        SyndicatePublishedArticleJob::dispatch($article->id);
     }
 }

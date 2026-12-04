@@ -53,6 +53,11 @@ class Site extends Model
         return $this->hasMany(Menu::class);
     }
 
+    public function syndicationChannels(): HasMany
+    {
+        return $this->hasMany(SiteSyndicationChannel::class);
+    }
+
     public function homepageSections(): HasMany
     {
         return $this->hasMany(HomepageSection::class)->orderBy('sort_order');
