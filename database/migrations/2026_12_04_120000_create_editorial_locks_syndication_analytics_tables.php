@@ -41,7 +41,7 @@ return new class extends Migration
             $table->timestamp('sent_at')->nullable();
             $table->timestamps();
 
-            $table->index(['article_id', 'site_syndication_channel_id']);
+            $table->index(['article_id', 'site_syndication_channel_id'], 'art_syn_log_art_channel_idx');
         });
 
         Schema::create('article_view_hourly', function (Blueprint $table) {
@@ -50,8 +50,7 @@ return new class extends Migration
             $table->timestamp('hour_start');
             $table->unsignedInteger('views')->default(0);
 
-            $table->unique(['article_id', 'hour_start']);
-            $table->index(['article_id', 'hour_start']);
+            $table->unique(['article_id', 'hour_start'], 'art_view_hourly_art_hour_uniq');
         });
     }
 

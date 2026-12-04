@@ -20,8 +20,8 @@ return new class extends Migration
             $table->unsignedInteger('video_duration_seconds')->nullable()->after('video_embed_url');
             $table->boolean('show_combined_media_badge')->default(false)->after('is_selected');
 
-            $table->unique(['site_id', 'short_code']);
-            $table->index(['site_id', 'format', 'published_at']);
+            $table->unique(['site_id', 'short_code'], 'articles_site_short_code_uniq');
+            $table->index(['site_id', 'format', 'published_at'], 'articles_site_format_pub_idx');
         });
 
         $service = app(ArticleShortLinkService::class);
