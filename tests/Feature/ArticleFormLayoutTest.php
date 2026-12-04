@@ -39,6 +39,7 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString("->prefix('/news/')", $source);
         $this->assertStringContainsString('->columns(1)', $source);
         $this->assertStringContainsString('Flex::make', $source);
+        $this->assertStringContainsString("Block::make('form')", $source);
         $this->assertStringContainsString('->grow()', $source);
         $this->assertStringNotContainsString('Grid::make', $source);
         $this->assertStringContainsString("Select::make('category_id')", $source);

@@ -20,6 +20,11 @@ class FormsTable
                 IconColumn::make('is_multi_step')->label('چندمرحله‌ای')->boolean(),
                 TextColumn::make('fields_count')->counts('fields')->label('فیلدها'),
                 TextColumn::make('submissions_count')->counts('submissions')->label('پاسخ‌ها'),
+                TextColumn::make('unseen_submissions_count')
+                    ->counts(['submissions as unseen_submissions_count' => fn ($query) => $query->whereNull('seen_at')])
+                    ->label('جدید')
+                    ->badge()
+                    ->color(fn ($state): string => ((int) $state) > 0 ? 'danger' : 'gray'),
             ])
             ->recordActions([
                 EditAction::make(),

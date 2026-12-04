@@ -50,6 +50,11 @@ class FormController extends Controller
                 ->withInput($request->except(array_keys($request->allFiles())));
         }
 
+        $returnPath = $this->validatedReturnPath($request, $site);
+        if ($returnPath) {
+            return redirect($returnPath)->with('form_submitted', $form->id);
+        }
+
         return view('public.forms.show', [
             'site' => $site,
             'branding' => $this->viewData->branding($site),
@@ -57,6 +62,33 @@ class FormController extends Controller
             'form' => $form->load('fields'),
             'submitted' => true,
         ]);
+    }
+
+    protected function validatedReturnPath(Request $request, Site $site): ?string
+    {
+        $raw = $request->input('_return');
+        if (! is_string($raw) || $raw === '') {
+            return null;
+        }
+
+        $path = parse_url($raw, PHP_URL_PATH);
+        $host = parse_url($raw, PHP_URL_HOST);
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+        if (is_string($host) && $host !== '' && $host !== $request->getHost()) {
+            return null;
+        }
+        if (str_contains($path, '..') || str_contains($path, '//')) {
+            return null;
+        }
+
+        $prefix = '/'.$site->slug;
+        if ($path !== $prefix && ! str_starts_with($path, $prefix.'/')) {
+            return null;
+        }
+
+        return $path;
     }
 
     protected function findActiveForm(Site $site, string $slug): Form

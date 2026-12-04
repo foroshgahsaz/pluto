@@ -24,6 +24,7 @@ class FormSubmission extends Model
         'ip',
         'user_agent',
         'created_at',
+        'seen_at',
     ];
 
     protected function casts(): array
@@ -31,7 +32,13 @@ class FormSubmission extends Model
         return [
             'payload_json' => 'array',
             'created_at' => 'datetime',
+            'seen_at' => 'datetime',
         ];
+    }
+
+    public function isUnseen(): bool
+    {
+        return $this->seen_at === null;
     }
 
     public function form(): BelongsTo

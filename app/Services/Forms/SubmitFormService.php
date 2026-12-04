@@ -10,6 +10,7 @@ use Illuminate\Support\Collection;
 use App\Models\FormSubmission;
 use App\Models\User;
 use App\Services\Media\MediaUploadService;
+use App\Services\Notifications\SiteNotificationService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -21,6 +22,7 @@ class SubmitFormService
         protected FormVisibilityEvaluator $visibility,
         protected BuildFormValidationRules $rulesBuilder,
         protected MediaUploadService $mediaUpload,
+        protected SiteNotificationService $notifications,
     ) {}
 
     /**
@@ -50,7 +52,7 @@ class SubmitFormService
         $visibleNames = $visible->pluck('name')->all();
         $validated = collect($validated)->only($visibleNames)->all();
 
-        return DB::transaction(function () use ($form, $visible, $validated, $actor, $ip, $userAgent): FormSubmission {
+        $submission = DB::transaction(function () use ($form, $visible, $validated, $actor, $ip, $userAgent): FormSubmission {
             $payloadForStorage = $validated;
             $uploadMap = [];
 
@@ -106,6 +108,11 @@ class SubmitFormService
 
             return $submission->load('files');
         });
+
+        $form->loadMissing('site');
+        $this->notifications->notifyFormSubmitted($form, $submission);
+
+        return $submission;
     }
 
     /**

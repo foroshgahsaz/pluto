@@ -8,6 +8,8 @@
 
 @section('title', $article->meta_title ?: $article->title)
 
+@include('public.forms.assets')
+
 @section('content')
     <article>
         <p class="meta">
@@ -46,8 +48,10 @@
         @endif
 
         @if ($article->body)
-            <div class="prose">{!! app(\App\Support\Security\HtmlSanitizer::class)->clean($article->body) !!}</div>
+            <div class="prose">{!! app(\App\Services\Forms\ExpandFormShortcodes::class)->inHtml($article->body, $site) !!}</div>
         @endif
+
+        @include('public.articles.blocks', ['site' => $site, 'blocks' => $article->content_blocks ?? []])
 
         @if ($article->attachments->isNotEmpty())
             <section style="margin-top:2rem;">

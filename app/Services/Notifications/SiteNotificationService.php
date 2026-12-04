@@ -4,6 +4,8 @@ namespace App\Services\Notifications;
 
 use App\Enums\ArticleStatus;
 use App\Models\Article;
+use App\Models\Form;
+use App\Models\FormSubmission;
 use App\Models\Site;
 use App\Models\User;
 use Filament\Notifications\Notification;
@@ -35,6 +37,31 @@ class SiteNotificationService
             ),
             default => null,
         };
+    }
+
+    public function notifyFormSubmitted(Form $form, FormSubmission $submission): void
+    {
+        $siteName = $form->site?->name ?? ('سایت #'.$form->site_id);
+        $url = '/admin/forms/'.$form->getKey().'/edit';
+
+        $recipients = $this->usersWithSitePermission((int) $form->site_id, 'form_submissions.view');
+
+        foreach ($recipients as $recipient) {
+            $this->send($recipient, Notification::make()
+                ->title('پاسخ جدید فرم')
+                ->body("فرم «{$form->title}» در {$siteName} یک پاسخ جدید دارد.")
+                ->warning()
+                ->actions([
+                    \Filament\Actions\Action::make('open')
+                        ->label('مشاهده پاسخ‌ها')
+                        ->url($url),
+                ])
+                ->getDatabaseMessage() + [
+                    'site_id' => $form->site_id,
+                    'form_id' => $form->id,
+                    'form_submission_id' => $submission->id,
+                ]);
+        }
     }
 
     public function notifyRoleAssigned(User $target, Site $site, string $roleName): void
