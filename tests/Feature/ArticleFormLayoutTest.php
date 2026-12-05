@@ -2,14 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Enums\SyndicationPlatform;
 use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
 use App\Models\Article;
 use App\Models\Site;
+use App\Models\SiteSyndicationChannel;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -97,5 +101,60 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('pluto-article-body-editor .fi-fo-rich-editor-toolbar', $css);
         $this->assertStringContainsString('.pluto-article-card--publish .fi-toggle', $css);
         $this->assertStringNotContainsString('position: absolute !important', $css);
+    }
+
+    public function test_edit_article_renders_when_syndication_pivot_is_missing(): void
+    {
+        $admin = User::factory()->create([
+            'is_super_admin' => true,
+            'mobile' => '09123334446',
+        ]);
+        $site = Site::factory()->central()->create();
+        $article = Article::factory()->create([
+            'site_id' => $site->id,
+            'title' => 'خبر بدون جدول پیام‌رسان',
+        ]);
+
+        Schema::dropIfExists('article_syndication_channels');
+
+        $this->actingAs($admin);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertSuccessful()
+            ->assertSee('محتوای خبر');
+    }
+
+    public function test_edit_article_does_not_decrypt_messenger_tokens(): void
+    {
+        $admin = User::factory()->create([
+            'is_super_admin' => true,
+            'mobile' => '09123334447',
+        ]);
+        $site = Site::factory()->central()->create();
+        $article = Article::factory()->create([
+            'site_id' => $site->id,
+            'title' => 'خبر با توکن خراب',
+        ]);
+
+        DB::table('site_syndication_channels')->insert([
+            'site_id' => $site->id,
+            'platform' => SyndicationPlatform::Telegram->value,
+            'is_enabled' => 1,
+            'bot_token' => 'this-is-not-valid-laravel-ciphertext',
+            'chat_id' => '-1001',
+            'label' => 'کانال استان',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->actingAs($admin);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertSuccessful()
+            ->assertSee('ارسال به پیام‌رسان‌ها')
+            ->assertSee('کانال استان');
+
+        $this->expectException(\Illuminate\Contracts\Encryption\DecryptException::class);
+        SiteSyndicationChannel::query()->withoutGlobalScopes()->first()?->bot_token;
     }
 }

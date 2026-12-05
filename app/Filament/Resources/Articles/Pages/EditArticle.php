@@ -93,7 +93,7 @@ class EditArticle extends EditRecord
         $record = $this->getRecord();
         $data['keyword_list'] = $record->keywords()->pluck('keyword')->all();
         $data['gallery_media_ids'] = $record->attachments()->orderBy('sort_order')->pluck('media_id')->all();
-        $data['syndication_channel_ids'] = $record->syndicationChannels()->pluck('site_syndication_channels.id')->all();
+        $data['syndication_channel_ids'] = $record->selectedSyndicationChannelIds();
 
         return $data;
     }

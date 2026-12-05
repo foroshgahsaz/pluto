@@ -468,8 +468,8 @@ class ArticleForm
                 CheckboxList::make('syndication_channel_ids')
                     ->label('ارسال به پیام‌رسان‌ها')
                     ->helperText('پس از تأیید و انتشار خبر، فقط به موارد انتخاب‌شده ارسال می‌شود. پیام‌رسان هر استان را مدیر کل سامانه در ویرایش سایت تعریف می‌کند.')
-                    ->options(fn (callable $get): array => static::enabledMessengerOptions($get('site_id')))
-                    ->visible(fn (callable $get): bool => count(static::enabledMessengerOptions($get('site_id'))) > 0)
+                    ->options(fn (callable $get): array => SiteSyndicationChannel::enabledOptionsForSite($get('site_id')))
+                    ->visible(fn (callable $get): bool => count(SiteSyndicationChannel::enabledOptionsForSite($get('site_id'))) > 0)
                     ->dehydrated(false),
 
                 Placeholder::make('syndication_empty')
@@ -477,7 +477,7 @@ class ArticleForm
                     ->content(new HtmlString(
                         '<p class="text-sm text-gray-500">برای این سایت هنوز پیام‌رسان فعالی تعریف نشده. مدیر کل سامانه باید در «مدیریت سایت‌ها ← ویرایش سایت ← انتشار در پیام‌رسان‌ها» کانال را اضافه کند.</p>'
                     ))
-                    ->visible(fn (callable $get): bool => filled($get('site_id')) && count(static::enabledMessengerOptions($get('site_id'))) === 0)
+                    ->visible(fn (callable $get): bool => filled($get('site_id')) && count(SiteSyndicationChannel::enabledOptionsForSite($get('site_id'))) === 0)
                     ->dehydrated(false),
 
                 JalaliDateTimePicker::make('scheduled_for')
@@ -590,29 +590,4 @@ class ArticleForm
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--reject']);
     }
 
-    /**
-     * @return array<int, string>
-     */
-    private static function enabledMessengerOptions(mixed $siteId): array
-    {
-        if (! $siteId) {
-            return [];
-        }
-
-        return SiteSyndicationChannel::query()
-            ->withoutGlobalScopes()
-            ->where('site_id', (int) $siteId)
-            ->where('is_enabled', true)
-            ->orderBy('id')
-            ->get()
-            ->mapWithKeys(function (SiteSyndicationChannel $channel): array {
-                $label = $channel->platform->label();
-                if (filled($channel->label)) {
-                    $label .= ' — '.$channel->label;
-                }
-
-                return [$channel->id => $label];
-            })
-            ->all();
-    }
 }

@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\ArticleEditLock;
 use App\Models\User;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
 
 class ArticleEditLockService
 {
@@ -14,8 +15,12 @@ class ArticleEditLockService
         return (int) config('pluto.editorial.edit_lock_ttl_minutes', 15);
     }
 
-    public function acquire(Article $article, User $user): ArticleEditLock
+    public function acquire(Article $article, User $user): ?ArticleEditLock
     {
+        if (! $this->tableReady()) {
+            return null;
+        }
+
         $this->pruneExpired();
 
         $existing = ArticleEditLock::query()->where('article_id', $article->id)->first();
@@ -35,6 +40,10 @@ class ArticleEditLockService
 
     public function heartbeat(Article $article, User $user): bool
     {
+        if (! $this->tableReady()) {
+            return false;
+        }
+
         $lock = ArticleEditLock::query()
             ->where('article_id', $article->id)
             ->where('user_id', $user->id)
@@ -51,6 +60,10 @@ class ArticleEditLockService
 
     public function release(Article $article, User $user): void
     {
+        if (! $this->tableReady()) {
+            return;
+        }
+
         ArticleEditLock::query()
             ->where('article_id', $article->id)
             ->where('user_id', $user->id)
@@ -59,11 +72,19 @@ class ArticleEditLockService
 
     public function forceRelease(Article $article): void
     {
+        if (! $this->tableReady()) {
+            return;
+        }
+
         ArticleEditLock::query()->where('article_id', $article->id)->delete();
     }
 
     public function isLockedByOther(Article $article, User $user): bool
     {
+        if (! $this->tableReady()) {
+            return false;
+        }
+
         $this->pruneExpired();
 
         $lock = ArticleEditLock::query()
@@ -78,6 +99,10 @@ class ArticleEditLockService
 
     public function currentLock(Article $article): ?ArticleEditLock
     {
+        if (! $this->tableReady()) {
+            return null;
+        }
+
         $this->pruneExpired();
 
         return ArticleEditLock::query()
@@ -89,6 +114,15 @@ class ArticleEditLockService
 
     protected function pruneExpired(): void
     {
+        if (! $this->tableReady()) {
+            return;
+        }
+
         ArticleEditLock::query()->where('expires_at', '<', Carbon::now())->delete();
+    }
+
+    protected function tableReady(): bool
+    {
+        return Schema::hasTable('article_edit_locks');
     }
 }

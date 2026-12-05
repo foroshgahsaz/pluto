@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Schema;
 
 class Article extends Model
 {
@@ -167,6 +168,22 @@ class Article extends Model
             SiteSyndicationChannel::class,
             'article_syndication_channels',
         )->withTimestamps();
+    }
+
+    /**
+     * @return list<int>
+     */
+    public function selectedSyndicationChannelIds(): array
+    {
+        if (! Schema::hasTable('article_syndication_channels')) {
+            return [];
+        }
+
+        return $this->syndicationChannels()
+            ->allRelatedIds()
+            ->map(fn ($id): int => (int) $id)
+            ->values()
+            ->all();
     }
 
     public function scopePublished(Builder $query): Builder
