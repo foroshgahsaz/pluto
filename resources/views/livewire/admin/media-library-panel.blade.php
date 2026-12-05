@@ -72,15 +72,33 @@
             'pluto-media-library__list' => $viewMode === 'list',
         ])>
             @forelse ($items as $item)
-                <a href="{{ $this->editUrl($item) }}" class="pluto-media-card">
+                @php($previewUrl = $this->previewUrl($item))
+                <article class="pluto-media-card">
                     <div class="pluto-media-card__preview">
-                        @if ($item->isImage() && ! $item->isPrivate() && $item->publicUrl())
-                            <img src="{{ $item->publicUrl() }}" alt="{{ $item->alt_text ?: $item->original_name }}" loading="lazy" />
-                        @else
-                            <div class="pluto-media-card__file">{{ strtoupper($item->extension ?: 'FILE') }}</div>
+                        <a href="{{ $this->editUrl($item) }}" class="pluto-media-card__thumb">
+                            @if ($item->isImage() && ! $item->isPrivate() && $item->publicUrl())
+                                <img src="{{ $item->publicUrl() }}" alt="{{ $item->alt_text ?: $item->original_name }}" loading="lazy" />
+                            @else
+                                <span class="pluto-media-card__file">{{ strtoupper($item->extension ?: 'FILE') }}</span>
+                            @endif
+                        </a>
+                        @if (filled($previewUrl))
+                            <a
+                                class="pluto-media-card__view"
+                                href="{{ $previewUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="مشاهده فایل"
+                                aria-label="مشاهده فایل {{ $item->original_name }}"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" width="18" height="18" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>
+                            </a>
                         @endif
                     </div>
-                    <div class="pluto-media-card__body">
+                    <a href="{{ $this->editUrl($item) }}" class="pluto-media-card__body">
                         <strong title="{{ $item->original_name }}">{{ \Illuminate\Support\Str::limit($item->original_name, 36) }}</strong>
                         <small>
                             {{ $item->site?->name }}
@@ -90,8 +108,8 @@
                         @if ($item->folder)
                             <span class="pluto-media-card__folder">{{ $item->folder->name }}</span>
                         @endif
-                    </div>
-                </a>
+                    </a>
+                </article>
             @empty
                 <div class="pluto-media-library__empty">فایلی پیدا نشد. از دکمه «بارگذاری فایل» استفاده کنید.</div>
             @endforelse

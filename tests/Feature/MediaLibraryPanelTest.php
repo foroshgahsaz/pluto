@@ -93,14 +93,43 @@ class MediaLibraryPanelTest extends TestCase
 
         $panelSource = (string) file_get_contents(resource_path('views/livewire/admin/media-library-panel.blade.php'));
         $this->assertStringContainsString("links('livewire.admin.pluto-pagination')", $panelSource);
+        $pagerSource = (string) file_get_contents(resource_path('views/livewire/admin/pluto-pagination.blade.php'));
+        $this->assertStringNotContainsString('<svg', $pagerSource);
 
         Livewire::test(MediaLibraryPanel::class)
             ->assertSee('بعدی')
             ->assertSee('قبلی')
             ->assertSee('نمایش')
             ->assertDontSee('Previous')
-            ->assertDontSee('Showing')
-            ->assertDontSeeHtml('<svg');
+            ->assertDontSee('Showing');
+    }
+
+    #[Test]
+    public function media_library_cards_have_eye_icon_that_opens_the_file(): void
+    {
+        $admin = User::factory()->create(['is_super_admin' => true]);
+        $this->actingAs($admin);
+
+        $site = Site::factory()->central()->create();
+        $media = Media::factory()->create([
+            'site_id' => $site->id,
+            'original_name' => 'hero-preview.jpg',
+            'mime_type' => 'image/jpeg',
+            'visibility' => 'public',
+            'disk' => 'public',
+            'path' => 'media/demo/hero-preview.jpg',
+        ]);
+
+        $html = Livewire::test(MediaLibraryPanel::class)
+            ->assertSee('hero-preview.jpg')
+            ->assertSee('مشاهده فایل')
+            ->html();
+
+        $this->assertStringContainsString('pluto-media-card__view', $html);
+        $this->assertStringContainsString('target="_blank"', $html);
+        $this->assertStringContainsString('rel="noopener noreferrer"', $html);
+        $this->assertStringContainsString($media->publicUrl(), $html);
+        $this->assertStringContainsString('.pluto-media-card__view', (string) file_get_contents(public_path('css/pluto-dashboard.css')));
     }
 
     #[Test]
