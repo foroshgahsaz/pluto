@@ -94,4 +94,11 @@ class Site extends Model
     {
         return $this->type === SiteType::Central;
     }
+
+    public function publicHomeUrl(): string
+    {
+        return $this->isCentral()
+            ? route('public.home.central')
+            : route('public.home', $this);
+    }
 }

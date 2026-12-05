@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Pages\Pages;
 
 use App\Filament\Concerns\GuardsAuthorizedSiteId;
 use App\Filament\Resources\Pages\PageResource;
+use App\Support\Security\PageBlocksSanitizer;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreatePage extends CreateRecord
@@ -14,6 +15,9 @@ class CreatePage extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        return $this->guardSiteId($data, 'pages.manage', sanitizeBody: true);
+        $data = $this->guardSiteId($data, 'pages.manage', sanitizeBody: true);
+        $data['blocks'] = app(PageBlocksSanitizer::class)->clean($data['blocks'] ?? null);
+
+        return $data;
     }
 }
