@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Media\Pages\ListMedia;
 use App\Livewire\Admin\MediaLibraryPanel;
 use App\Models\Media;
 use App\Models\MediaFolder;
@@ -55,7 +56,8 @@ class MediaLibraryPanelTest extends TestCase
 
         $listSource = (string) file_get_contents(app_path('Filament/Resources/Media/Pages/ListMedia.php'));
         $this->assertStringContainsString('MediaLibraryPanel::class', $listSource);
-        $this->assertStringContainsString("Section::make('نمای جدولی')", $listSource);
+        $this->assertStringNotContainsString("Section::make('نمای جدولی')", $listSource);
+        $this->assertStringNotContainsString('EmbeddedTable', $listSource);
         $this->assertStringNotContainsString('فهرست کامل با فیلترهای پیشرفته', $listSource);
 
         Livewire::test(MediaLibraryPanel::class)
@@ -99,5 +101,17 @@ class MediaLibraryPanelTest extends TestCase
             ->assertDontSee('Previous')
             ->assertDontSee('Showing')
             ->assertDontSeeHtml('<svg');
+    }
+
+    #[Test]
+    public function media_index_page_does_not_render_tabular_view(): void
+    {
+        $admin = User::factory()->create(['is_super_admin' => true]);
+        $this->actingAs($admin);
+
+        Livewire::test(ListMedia::class)
+            ->assertSuccessful()
+            ->assertSee('کتابخانه رسانه')
+            ->assertDontSee('نمای جدولی');
     }
 }

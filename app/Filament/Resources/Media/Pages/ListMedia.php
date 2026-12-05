@@ -6,9 +6,7 @@ use App\Filament\Resources\Media\MediaResource;
 use App\Livewire\Admin\MediaLibraryPanel;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Components\Livewire;
-use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class ListMedia extends ListRecords
@@ -31,11 +29,6 @@ class ListMedia extends ListRecords
     {
         return $schema->components([
             Livewire::make(MediaLibraryPanel::class),
-            Section::make('نمای جدولی')
-                ->collapsed()
-                ->schema([
-                    EmbeddedTable::make(),
-                ]),
         ]);
     }
 }
