@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Site;
 use App\Services\Analytics\RecordPageView;
 use App\Services\PublicSite\PublicSiteViewData;
+use App\Services\PublicSite\ResolvePageBlocks;
 use App\Support\Tenancy\SiteContext;
 use Illuminate\View\View;
 
@@ -14,6 +15,7 @@ class HomeController extends Controller
 {
     public function __construct(
         protected PublicSiteViewData $viewData,
+        protected ResolvePageBlocks $pageBlocks,
         protected SiteContext $siteContext,
         protected RecordPageView $pageViews,
     ) {}
@@ -38,13 +40,13 @@ class HomeController extends Controller
     protected function render(Site $site): View
     {
         $this->pageViews->forHomepage($site);
-        $branding = $this->viewData->branding($site);
+        $homePage = $this->viewData->findHomePage($site);
 
         return view('public.home', [
             'site' => $site,
-            'branding' => $branding,
+            'branding' => $this->viewData->branding($site),
             'menu' => $this->viewData->primaryMenu($site),
-            'sections' => $this->viewData->homepageSections($site),
+            'blocks' => $this->pageBlocks->forHome($site, $homePage),
         ]);
     }
 }

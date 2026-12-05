@@ -20,22 +20,23 @@ class PublicArticleQuery
 
     public function latest(int $limit = 10): Collection
     {
-        return $this->publishedBase()->latest('published_at')->limit($limit)->get();
+        return $this->publishedBase()->with(['category', 'featuredMedia'])->latest('published_at')->limit($limit)->get();
     }
 
     public function featured(int $limit = 5): Collection
     {
-        return $this->publishedBase()->where('is_featured', true)->latest('published_at')->limit($limit)->get();
+        return $this->publishedBase()->with(['category', 'featuredMedia'])->where('is_featured', true)->latest('published_at')->limit($limit)->get();
     }
 
     public function selected(int $limit = 5): Collection
     {
-        return $this->publishedBase()->where('is_selected', true)->latest('published_at')->limit($limit)->get();
+        return $this->publishedBase()->with(['category', 'featuredMedia'])->where('is_selected', true)->latest('published_at')->limit($limit)->get();
     }
 
     public function byCategory(int $categoryId, int $perPage = 15): LengthAwarePaginator
     {
         return $this->publishedBase()
+            ->with(['category', 'featuredMedia'])
             ->where('category_id', $categoryId)
             ->latest('published_at')
             ->paginate($perPage);
@@ -46,6 +47,7 @@ class PublicArticleQuery
         $term = trim($term);
 
         return $this->publishedBase()
+            ->with(['category', 'featuredMedia'])
             ->where(function (Builder $query) use ($term): void {
                 $query->where('title', 'like', "%{$term}%")
                     ->orWhere('summary', 'like', "%{$term}%")
@@ -92,6 +94,36 @@ class PublicArticleQuery
             ->paginate($perPage);
     }
 
+    public function take(string $source, int $limit = 10, ?int $categoryId = null): Collection
+    {
+        $limit = max(1, min($limit, 50));
+
+        if ($source === 'photo') {
+            return $this->latestPhoto($limit);
+        }
+
+        if ($source === 'video') {
+            return $this->latestVideo($limit);
+        }
+
+        if ($source === 'category' && (int) $categoryId <= 0) {
+            return new Collection;
+        }
+
+        $query = $this->publishedBase()
+            ->with(['category', 'featuredMedia'])
+            ->latest('published_at');
+
+        $query = match ($source) {
+            'featured' => $query->where('is_featured', true),
+            'selected' => $query->where('is_selected', true),
+            'category' => $query->where('category_id', (int) $categoryId),
+            default => $query,
+        };
+
+        return $query->limit($limit)->get();
+    }
+
     public function latestPhoto(int $limit = 10): Collection
     {
         return $this->publishedBase()
@@ -114,7 +146,7 @@ class PublicArticleQuery
 
     public function archive(int $perPage = 20): LengthAwarePaginator
     {
-        return $this->publishedBase()->latest('published_at')->paginate($perPage);
+        return $this->publishedBase()->with(['category', 'featuredMedia'])->latest('published_at')->paginate($perPage);
     }
 
     public function forFeed(int $limit = 50): Collection
