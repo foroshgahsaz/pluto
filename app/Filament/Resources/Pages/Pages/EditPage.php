@@ -16,6 +16,11 @@ class EditPage extends EditRecord
 
     protected static string $resource = PageResource::class;
 
+    /** @var array<string, mixed> */
+    protected array $extraBodyAttributes = [
+        'class' => 'pluto-page-builder-page',
+    ];
+
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $data['site_id'] = $this->getRecord()->site_id;
