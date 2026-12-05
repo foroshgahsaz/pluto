@@ -32,7 +32,6 @@ class ListMedia extends ListRecords
         return $schema->components([
             Livewire::make(MediaLibraryPanel::class),
             Section::make('نمای جدولی')
-                ->description('فهرست کامل با فیلترهای پیشرفته')
                 ->collapsed()
                 ->schema([
                     EmbeddedTable::make(),

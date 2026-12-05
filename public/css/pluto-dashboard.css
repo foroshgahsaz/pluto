@@ -1743,6 +1743,76 @@
   margin-top: 0.85rem;
 }
 
+.pluto-pager,
+.pluto-related-articles__pager .pluto-pager,
+.pluto-media-library__pager .pluto-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.15rem;
+}
+.pluto-pager svg,
+.pluto-media-library__pager svg,
+.pluto-related-articles__pager svg {
+  width: 1rem !important;
+  height: 1rem !important;
+  max-width: 1rem;
+  max-height: 1rem;
+}
+.pluto-pager__meta {
+  margin: 0;
+  color: #7a91aa;
+  font-size: 0.78rem;
+}
+.pluto-pager__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+.pluto-pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.7rem;
+  border: 1px solid #d7e6f4;
+  border-radius: 999px;
+  background: #fff;
+  color: #355574;
+  font-size: 0.78rem;
+  font-family: 'Abar Mid FaNum', Tahoma, sans-serif;
+  cursor: pointer;
+  line-height: 1;
+}
+button.pluto-pager__btn:hover {
+  border-color: #8fc9ef;
+  color: #0f5f98;
+}
+.pluto-pager__btn.is-current {
+  background: #12345e;
+  border-color: #12345e;
+  color: #fff;
+  font-weight: 700;
+}
+.pluto-pager__btn.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pluto-article-form-page .pluto-article-card--messengers .fi-fo-checkbox-list {
+  gap: 0.45rem;
+}
+.pluto-article-form-page .pluto-article-card--messengers .fi-fo-checkbox-list-option {
+  border: 1px solid #dceaf6;
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+  background: #fbfdff;
+}
+
 @media (max-width: 980px) {
   .pluto-media-library {
     grid-template-columns: 1fr;

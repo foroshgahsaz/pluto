@@ -55,6 +55,8 @@ class MediaLibraryPanelTest extends TestCase
 
         $listSource = (string) file_get_contents(app_path('Filament/Resources/Media/Pages/ListMedia.php'));
         $this->assertStringContainsString('MediaLibraryPanel::class', $listSource);
+        $this->assertStringContainsString("Section::make('نمای جدولی')", $listSource);
+        $this->assertStringNotContainsString('فهرست کامل با فیلترهای پیشرفته', $listSource);
 
         Livewire::test(MediaLibraryPanel::class)
             ->assertSee('کتابخانه رسانه')
@@ -72,5 +74,30 @@ class MediaLibraryPanelTest extends TestCase
             ->call('setFolder', $folder->id)
             ->assertSee('cover-image.jpg')
             ->assertDontSee('report.pdf');
+    }
+
+    #[Test]
+    public function media_library_uses_compact_persian_pager_without_huge_icons(): void
+    {
+        $admin = User::factory()->create(['is_super_admin' => true]);
+        $this->actingAs($admin);
+
+        $site = Site::factory()->central()->create();
+        Media::factory()->count(25)->create([
+            'site_id' => $site->id,
+            'visibility' => 'public',
+            'disk' => 'public',
+        ]);
+
+        $panelSource = (string) file_get_contents(resource_path('views/livewire/admin/media-library-panel.blade.php'));
+        $this->assertStringContainsString("links('livewire.admin.pluto-pagination')", $panelSource);
+
+        Livewire::test(MediaLibraryPanel::class)
+            ->assertSee('بعدی')
+            ->assertSee('قبلی')
+            ->assertSee('نمایش')
+            ->assertDontSee('Previous')
+            ->assertDontSee('Showing')
+            ->assertDontSeeHtml('<svg');
     }
 }

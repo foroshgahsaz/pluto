@@ -32,6 +32,8 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString("Section::make('طبقه‌بندی')", $source);
         $this->assertStringContainsString("Section::make('انتشار و سئو')", $source);
         $this->assertStringContainsString("Section::make('تصویر شاخص')", $source);
+        $this->assertStringContainsString("Section::make('ارسال به پیام‌رسان‌ها')", $source);
+        $this->assertStringContainsString('messengerSection()', $source);
         $this->assertStringContainsString("Section::make('بلوک‌های سفارشی')", $source);
         $this->assertStringContainsString("Section::make('یادداشت دبیر')", $source);
         $this->assertStringContainsString('pluto-article-layout', $source);
@@ -70,6 +72,7 @@ class ArticleFormLayoutTest extends TestCase
             ->assertSee('سایت مقصد')
             ->assertSee('خبر ویژه')
             ->assertSee('تصویر شاخص')
+            ->assertSee('ارسال به پیام‌رسان‌ها')
             ->assertSee('بلوک‌های سفارشی')
             ->assertSee('یادداشت دبیر');
 
@@ -96,6 +99,8 @@ class ArticleFormLayoutTest extends TestCase
         $this->assertStringContainsString('.fi-select-input-ctn > .fi-dropdown-panel', $css);
         $this->assertStringContainsString('pluto-article-body-editor .fi-fo-rich-editor-toolbar', $css);
         $this->assertStringContainsString('.pluto-article-card--publish .fi-toggle', $css);
+        $this->assertStringContainsString('.pluto-article-card--messengers', $css);
+        $this->assertStringContainsString('.pluto-pager__btn', $css);
         $this->assertStringNotContainsString('position: absolute !important', $css);
     }
 }

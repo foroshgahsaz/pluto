@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Articles\Schemas;
 
 use App\Enums\ArticleFormat;
+use App\Enums\SyndicationPlatform;
 use App\Models\Article;
 use App\Models\Author;
 use App\Models\Category;
@@ -57,6 +58,7 @@ class ArticleForm
                         static::classificationSection(),
                         static::publishSeoSection(),
                         static::featuredImageSection(),
+                        static::messengerSection(),
                         static::rejectionSection(),
                     ])
                         ->extraAttributes(['class' => 'pluto-article-aside']),
@@ -465,21 +467,6 @@ class ArticleForm
                     ->helperText('نمایش در فهرست منتخب سردبیر')
                     ->inline(false),
 
-                CheckboxList::make('syndication_channel_ids')
-                    ->label('ارسال به پیام‌رسان‌ها')
-                    ->helperText('پس از تأیید و انتشار خبر، فقط به موارد انتخاب‌شده ارسال می‌شود. پیام‌رسان هر استان را مدیر کل سامانه در ویرایش سایت تعریف می‌کند.')
-                    ->options(fn (callable $get): array => static::enabledMessengerOptions($get('site_id')))
-                    ->visible(fn (callable $get): bool => count(static::enabledMessengerOptions($get('site_id'))) > 0)
-                    ->dehydrated(false),
-
-                Placeholder::make('syndication_empty')
-                    ->hiddenLabel()
-                    ->content(new HtmlString(
-                        '<p class="text-sm text-gray-500">برای این سایت هنوز پیام‌رسان فعالی تعریف نشده. مدیر کل سامانه باید در «مدیریت سایت‌ها ← ویرایش سایت ← انتشار در پیام‌رسان‌ها» کانال را اضافه کند.</p>'
-                    ))
-                    ->visible(fn (callable $get): bool => filled($get('site_id')) && count(static::enabledMessengerOptions($get('site_id'))) === 0)
-                    ->dehydrated(false),
-
                 JalaliDateTimePicker::make('scheduled_for')
                     ->label('زمان‌بندی انتشار'),
 
@@ -574,6 +561,32 @@ class ArticleForm
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--media']);
     }
 
+    private static function messengerSection(): Section
+    {
+        return Section::make('ارسال به پیام‌رسان‌ها')
+            ->description('پس از تأیید و انتشار، خبر فقط به کانال‌های انتخاب‌شده می‌رود')
+            ->icon(Heroicon::OutlinedMegaphone)
+            ->iconColor('info')
+            ->schema([
+                CheckboxList::make('syndication_channel_ids')
+                    ->label('انتخاب پیام‌رسان')
+                    ->helperText('فقط پیام‌رسان‌های فعال همین استان نمایش داده می‌شوند. تعریف کانال با مدیر کل سامانه است.')
+                    ->options(fn (callable $get): array => static::enabledMessengerOptions($get('site_id')))
+                    ->visible(fn (callable $get): bool => count(static::enabledMessengerOptions($get('site_id'))) > 0)
+                    ->dehydrated(false)
+                    ->bulkToggleable(),
+
+                Placeholder::make('syndication_empty')
+                    ->hiddenLabel()
+                    ->content(new HtmlString(
+                        '<p class="text-sm text-gray-500">برای این سایت هنوز پیام‌رسان فعالی تعریف نشده. مدیر کل سامانه باید در «مدیریت سایت‌ها ← ویرایش سایت ← انتشار در پیام‌رسان‌ها» کانال را اضافه کند.</p>'
+                    ))
+                    ->visible(fn (callable $get): bool => filled($get('site_id')) && count(static::enabledMessengerOptions($get('site_id'))) === 0)
+                    ->dehydrated(false),
+            ])
+            ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--messengers']);
+    }
+
     private static function rejectionSection(): Section
     {
         return Section::make('وضعیت رد')
@@ -604,9 +617,11 @@ class ArticleForm
             ->where('site_id', (int) $siteId)
             ->where('is_enabled', true)
             ->orderBy('id')
-            ->get()
+            ->get(['id', 'platform', 'label'])
             ->mapWithKeys(function (SiteSyndicationChannel $channel): array {
-                $label = $channel->platform->label();
+                $label = $channel->platform instanceof SyndicationPlatform
+                    ? $channel->platform->label()
+                    : (string) $channel->platform;
                 if (filled($channel->label)) {
                     $label .= ' — '.$channel->label;
                 }
