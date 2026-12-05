@@ -85,6 +85,6 @@
     </div>
 
     <div class="pluto-related-articles__pager">
-        {{ $articles->links() }}
+        {{ $articles->links('livewire.admin.pluto-pagination') }}
     </div>
 </div>

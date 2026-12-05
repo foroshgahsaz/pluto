@@ -98,7 +98,7 @@
         </div>
 
         <div class="pluto-media-library__pager">
-            {{ $items->links() }}
+            {{ $items->links('livewire.admin.pluto-pagination') }}
         </div>
     </section>
 </div>
