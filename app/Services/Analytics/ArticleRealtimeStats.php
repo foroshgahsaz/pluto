@@ -5,6 +5,7 @@ namespace App\Services\Analytics;
 use App\Models\Article;
 use App\Models\ArticleViewHourly;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
 
 class ArticleRealtimeStats
 {
@@ -19,6 +20,15 @@ class ArticleRealtimeStats
     public function forArticle(Article $article): array
     {
         $total = (int) $article->view_count;
+        if (! Schema::hasTable('article_view_hourly')) {
+            return [
+                'total' => $total,
+                'last_24h' => 0,
+                'current_hour' => 0,
+                'hourly' => [],
+            ];
+        }
+
         $since = now()->subHours(23)->startOfHour();
 
         $rows = ArticleViewHourly::query()
@@ -57,6 +67,10 @@ class ArticleRealtimeStats
 
     public function incrementHourly(Article $article, int $amount = 1): void
     {
+        if (! Schema::hasTable('article_view_hourly')) {
+            return;
+        }
+
         $hour = now()->startOfHour();
 
         $updated = ArticleViewHourly::query()

@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\ArticleSyndicationLog;
 use App\Models\Site;
 use App\Models\SiteSyndicationChannel;
+use Illuminate\Support\Facades\Schema;
 use Throwable;
 
 class SyndicateArticleToChannels
@@ -22,14 +23,18 @@ class SyndicateArticleToChannels
             return;
         }
 
+        if (
+            ! Schema::hasTable('article_syndication_channels')
+            || ! Schema::hasTable('site_syndication_channels')
+        ) {
+            return;
+        }
+
         $article->loadMissing('site');
         /** @var Site $site */
         $site = $article->site;
 
-        $selectedIds = $article->syndicationChannels()
-            ->pluck('site_syndication_channels.id')
-            ->map(fn ($id) => (int) $id)
-            ->all();
+        $selectedIds = $article->selectedSyndicationChannelIds();
 
         if ($selectedIds === []) {
             return;
