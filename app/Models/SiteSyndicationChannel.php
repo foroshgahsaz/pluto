@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Schema;
 
 class SiteSyndicationChannel extends Model
 {
@@ -44,5 +45,40 @@ class SiteSyndicationChannel extends Model
     public function articles(): BelongsToMany
     {
         return $this->belongsToMany(Article::class, 'article_syndication_channels')->withTimestamps();
+    }
+
+    public function displayLabel(): string
+    {
+        $label = $this->platform instanceof SyndicationPlatform
+            ? $this->platform->label()
+            : (string) $this->platform;
+
+        if (filled($this->label)) {
+            $label .= ' — '.$this->label;
+        }
+
+        return $label;
+    }
+
+    /**
+     * Labels for the article form. Does not select bot_token so a bad ciphertext
+     * cannot take down the edit page.
+     *
+     * @return array<int, string>
+     */
+    public static function enabledOptionsForSite(mixed $siteId): array
+    {
+        if (! $siteId || ! Schema::hasTable((new static)->getTable())) {
+            return [];
+        }
+
+        return static::query()
+            ->withoutGlobalScopes()
+            ->where('site_id', (int) $siteId)
+            ->where('is_enabled', true)
+            ->orderBy('id')
+            ->get(['id', 'platform', 'label'])
+            ->mapWithKeys(fn (self $channel): array => [$channel->id => $channel->displayLabel()])
+            ->all();
     }
 }

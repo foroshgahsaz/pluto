@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Articles\Schemas;
 
 use App\Enums\ArticleFormat;
-use App\Enums\SyndicationPlatform;
 use App\Models\Article;
 use App\Models\Author;
 use App\Models\Category;
@@ -571,8 +570,8 @@ class ArticleForm
                 CheckboxList::make('syndication_channel_ids')
                     ->label('انتخاب پیام‌رسان')
                     ->helperText('فقط پیام‌رسان‌های فعال همین استان نمایش داده می‌شوند. تعریف کانال با مدیر کل سامانه است.')
-                    ->options(fn (callable $get): array => static::enabledMessengerOptions($get('site_id')))
-                    ->visible(fn (callable $get): bool => count(static::enabledMessengerOptions($get('site_id'))) > 0)
+                    ->options(fn (callable $get): array => SiteSyndicationChannel::enabledOptionsForSite($get('site_id')))
+                    ->visible(fn (callable $get): bool => count(SiteSyndicationChannel::enabledOptionsForSite($get('site_id'))) > 0)
                     ->dehydrated(false)
                     ->bulkToggleable(),
 
@@ -581,7 +580,7 @@ class ArticleForm
                     ->content(new HtmlString(
                         '<p class="text-sm text-gray-500">برای این سایت هنوز پیام‌رسان فعالی تعریف نشده. مدیر کل سامانه باید در «مدیریت سایت‌ها ← ویرایش سایت ← انتشار در پیام‌رسان‌ها» کانال را اضافه کند.</p>'
                     ))
-                    ->visible(fn (callable $get): bool => filled($get('site_id')) && count(static::enabledMessengerOptions($get('site_id'))) === 0)
+                    ->visible(fn (callable $get): bool => filled($get('site_id')) && count(SiteSyndicationChannel::enabledOptionsForSite($get('site_id'))) === 0)
                     ->dehydrated(false),
             ])
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--messengers']);
@@ -601,33 +600,5 @@ class ArticleForm
             ])
             ->visible(fn ($get) => filled($get('rejection_reason')))
             ->extraAttributes(['class' => 'pluto-article-card pluto-article-card--reject']);
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    private static function enabledMessengerOptions(mixed $siteId): array
-    {
-        if (! $siteId) {
-            return [];
-        }
-
-        return SiteSyndicationChannel::query()
-            ->withoutGlobalScopes()
-            ->where('site_id', (int) $siteId)
-            ->where('is_enabled', true)
-            ->orderBy('id')
-            ->get(['id', 'platform', 'label'])
-            ->mapWithKeys(function (SiteSyndicationChannel $channel): array {
-                $label = $channel->platform instanceof SyndicationPlatform
-                    ? $channel->platform->label()
-                    : (string) $channel->platform;
-                if (filled($channel->label)) {
-                    $label .= ' — '.$channel->label;
-                }
-
-                return [$channel->id => $label];
-            })
-            ->all();
     }
 }
