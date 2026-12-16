@@ -104,6 +104,29 @@ class PublicSiteViewData
         return $result;
     }
 
+    public function findHomePage(Site $site): ?Page
+    {
+        return Page::query()
+            ->where('site_id', $site->id)
+            ->where('is_home', true)
+            ->where('status', PageStatus::Published)
+            ->first();
+    }
+
+    /**
+     * @return Collection<int, Category>
+     */
+    public function activeCategories(Site $site, int $limit = 12): Collection
+    {
+        return Category::query()
+            ->where('site_id', $site->id)
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->limit($limit)
+            ->get();
+    }
+
     public function findPublishedPage(Site $site, string $slug): ?Page
     {
         return Page::query()

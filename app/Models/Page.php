@@ -19,7 +19,9 @@ class Page extends Model
         'title',
         'slug',
         'body',
+        'blocks',
         'status',
+        'is_home',
         'published_at',
     ];
 
@@ -27,7 +29,24 @@ class Page extends Model
     {
         return [
             'status' => PageStatus::class,
+            'blocks' => 'array',
+            'is_home' => 'boolean',
             'published_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Page $page): void {
+            if (! $page->is_home) {
+                return;
+            }
+
+            static::query()
+                ->where('site_id', $page->site_id)
+                ->when($page->exists, fn ($query) => $query->whereKeyNot($page->getKey()))
+                ->where('is_home', true)
+                ->update(['is_home' => false]);
+        });
     }
 }

@@ -24,7 +24,9 @@ class PageFactory extends Factory
             'title' => $title,
             'slug' => Str::slug($title).'-'.fake()->unique()->numerify('###'),
             'body' => fake()->paragraphs(2, true),
+            'blocks' => null,
             'status' => PageStatus::Draft,
+            'is_home' => false,
             'published_at' => null,
         ];
     }

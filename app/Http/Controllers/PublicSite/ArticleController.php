@@ -8,6 +8,7 @@ use App\Models\Site;
 use App\Services\Analytics\RecordPageView;
 use App\Services\Editorial\PublicArticleQuery;
 use App\Services\PublicSite\PublicSiteViewData;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -52,7 +53,7 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function shortLink(Site $site, string $code): \Illuminate\Http\RedirectResponse
+    public function shortLink(Site $site, string $code): RedirectResponse
     {
         $article = $this->articles->findPublishedByShortCode($code);
         abort_unless($article && (int) $article->site_id === (int) $site->id, 404);
@@ -72,6 +73,8 @@ class ArticleController extends Controller
             'branding' => $this->viewData->branding($site),
             'menu' => $this->viewData->primaryMenu($site),
             'article' => $article,
+            'latestArticles' => $this->articles->latest(5),
+            'navCategories' => $this->viewData->activeCategories($site),
         ]);
     }
 

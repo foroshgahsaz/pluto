@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\HomepageSections\Schemas;
 
-use App\Support\Tenancy\AuthorizedSiteOptions;
-
 use App\Enums\HomepageSectionType;
+use App\Support\Tenancy\AuthorizedSiteOptions;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -16,6 +16,9 @@ class HomepageSectionForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
+            Placeholder::make('legacy_home_hint')
+                ->hiddenLabel()
+                ->content('برای صفحه اصلی گرافیکی از منوی ظاهر سایت ← پیج‌بیلدر صفحات ← «ساخت صفحه اصلی» استفاده کنید. این بخش فقط فهرست قدیمی سکشن‌هاست.'),
             Select::make('site_id')
                 ->label('سایت')
                 ->options(fn () => AuthorizedSiteOptions::pluck())

@@ -103,6 +103,11 @@ class Article extends Model
         return $this->belongsTo(Media::class, 'featured_media_id');
     }
 
+    public function coverUrl(): ?string
+    {
+        return $this->featuredMedia?->publicUrl();
+    }
+
     public function videoMedia(): BelongsTo
     {
         return $this->belongsTo(Media::class, 'video_media_id');

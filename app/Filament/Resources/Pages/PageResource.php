@@ -22,17 +22,17 @@ class PageResource extends Resource
 {
     protected static ?string $model = Page::class;
 
-    protected static ?string $navigationLabel = 'صفحات ثابت';
+    protected static ?string $navigationLabel = 'پیج‌بیلدر صفحات';
 
     protected static ?string $modelLabel = 'صفحه';
 
-    protected static ?string $pluralModelLabel = 'صفحات ثابت';
+    protected static ?string $pluralModelLabel = 'پیج‌بیلدر صفحات';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
 
     protected static string|\UnitEnum|null $navigationGroup = 'ظاهر سایت';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {

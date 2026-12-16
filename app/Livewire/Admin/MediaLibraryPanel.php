@@ -128,6 +128,15 @@ class MediaLibraryPanel extends Component
         return MediaResource::getUrl('edit', ['record' => $media]);
     }
 
+    public function previewUrl(Media $media): ?string
+    {
+        if ($media->isPrivate()) {
+            return route('media.private.download', $media);
+        }
+
+        return $media->publicUrl();
+    }
+
     public function jalali(?\DateTimeInterface $date): string
     {
         return PersianDate::format($date, 'Y/m/d H:i');

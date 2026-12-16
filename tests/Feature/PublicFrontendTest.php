@@ -44,7 +44,9 @@ class PublicFrontendTest extends TestCase
             ->assertOk()
             ->assertSee('پلوتون مرکزی', false)
             ->assertSee('خبر مرکزی یک', false)
-            ->assertSee('آخرین اخبار', false);
+            ->assertSee('آخرین اخبار', false)
+            ->assertDontSee('fonts.googleapis.com', false)
+            ->assertDontSee('unsplash.com', false);
     }
 
     public function test_regional_site_shows_only_own_published_articles(): void
